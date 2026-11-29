@@ -3,6 +3,7 @@
 // Env: GEMINI_API_KEY (+ optional GEMINI_MODEL), GMAIL_USER, GMAIL_APP_PASSWORD, KAIRO_WHATSAPP (optional).
 import { json, fail, session } from '../lib/core.js';
 import { getDoc, setDoc } from '../lib/store.js';
+import { syncSheet, sheetReady } from '../lib/sheet.js';
 
 const clean = v => String(v || '').trim().replace(/^["']|["']$/g, '').replace(/^\w+\s*=\s*/, '').replace(/^["']|["']$/g, '');
 const KEY = clean(process.env.GEMINI_API_KEY);
@@ -137,13 +138,19 @@ export async function GET(request) {
     try { const out = await gemini(String(q.get('q') || 'can you please open option one for me for details').slice(0, 200), { screen: 'matches page', signedIn: true, roles: ['1. EXL — Senior Manager BA (97%)', '2. Regnology — Business Analyst (85%)'] }, []); return json({ ok: true, ms: Date.now() - t0, ...out }); }
     catch (e) { return json({ ok: false, ms: Date.now() - t0, error: String(e.message || e).slice(0, 200) }); }
   }
-  return json({ ai: !!KEY, mail: !!(MAIL_USER && MAIL_PASS), wa: WA });
+  return json({ ai: !!KEY, mail: !!(MAIL_USER && MAIL_PASS), wa: WA, sheet: sheetReady() });
 }
 
 export async function POST(request) {
   const s = session(request); if (!s) return fail(401, 'no_session');
   let b = {}; try { b = await request.json(); } catch {}
   if (b.op === 'welcome') return welcome(s, request);
+  if (b.op === 'sync') {   // push Kairo users + feedback to the shared Google Sheet (throttled server-side)
+    if (!s.reg && !s.adm) return json({ ok: false, reason: 'not_registered' });
+    const trig = ['Registration', 'Feedback', 'Admin visit', 'Activity'].includes(b.trigger) ? b.trigger : 'Activity';
+    try { const out = await syncSheet(trig, trig !== 'Activity'); if (s.adm) out.status = await getDoc('sys/sheet'); return json(out); }
+    catch (e) { console.error('[sheet] sync failed:', String(e.message || e).slice(0, 300)); return json({ ok: false, reason: 'sync_failed' }); }
+  }
   if (b.op !== 'ask') return fail(400, 'bad_request');
   const q = String(b.q || '').trim(); if (!q) return fail(400, 'bad_q');
   if (!KEY) return fail(503, 'not_configured');

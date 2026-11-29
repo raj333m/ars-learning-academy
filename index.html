@@ -462,6 +462,51 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
 @media(max-width:520px){.regtop{display:inline-flex!important;height:38px;min-height:38px!important;padding:0 13px!important;font-size:13px!important}.regtop .lg{display:none}.regtop .sm{display:inline}body.guest .arslink span{display:none}body.guest .arslink{width:38px;padding:0!important;justify-content:center}.brand .bt small.on{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.ldot,.regtop::after{animation:none}}
 .hero .mcap{margin:28px 0 0}.hero .mcap+.marq{margin-top:10px}
+.fbk{min-height:420px;position:relative}
+.fbtop{min-height:20px}.fbstep{font-size:12.5px;font-weight:700;color:var(--mute)}
+.fbprog{height:6px;border-radius:99px;background:var(--line);margin:10px 0 18px;overflow:hidden}.fbprog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#e2551a);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.fbslide{animation:fbin .32s cubic-bezier(.2,.8,.2,1)}@keyframes fbin{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.fbhead{text-align:center;margin-bottom:18px}.fbhead h3{margin:8px 0 4px;font-size:21px;letter-spacing:-.02em}.fbhead .sub{margin:0}
+.fbemoji{font-size:36px;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.fbfaces{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.fbface,.fbkind{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border-radius:18px;border:1.5px solid var(--line);background:var(--panel);font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.fbface:hover,.fbkind:hover{transform:translateY(-3px)}.fbfe{font-size:30px;line-height:1;transition:transform .2s}
+.fbface[aria-pressed=true],.fbkind[aria-pressed=true]{border-color:var(--acc);box-shadow:0 10px 22px -12px var(--glow);background:color-mix(in srgb,var(--acc) 8%,var(--panel))}
+.fbface[aria-pressed=true] .fbfe{transform:scale(1.25)}
+.fbkinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.fbchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.fbchips .opt[aria-pressed=true],.fbk .opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fbq2{margin:4px 0 8px;font-weight:700;font-size:13.5px;text-align:center}
+.fbvoice{display:grid;gap:8px}
+.fbmic{justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#2a1d3a,#1a1426);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.fbdot{width:10px;height:10px;border-radius:50%;background:#ff7a2f}.fbmic.rec{background:linear-gradient(135deg,#ff7a2f,#e2551a)}.fbmic.rec .fbdot{background:#fff;animation:ldot 1.2s ease-out infinite}
+.fblive{margin:0;text-align:center;font-style:italic;color:var(--mute);font-size:13.5px}
+.fbnps{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.fbn{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;transition:transform .15s}
+.fbn:hover{transform:translateY(-3px)}.fbn.lo[aria-pressed=true]{background:#e0533d;color:#fff;border-color:#e0533d}.fbn.mid[aria-pressed=true]{background:#f0a53a;color:#fff;border-color:#f0a53a}.fbn.hi[aria-pressed=true]{background:#1f9d74;color:#fff;border-color:#1f9d74}
+.fbnpslbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px;font-weight:600}
+.fbsum{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:6px 16px}
+.fbsrow{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.fbsrow:last-child{border:0}.fbsrow span{color:var(--mute);font-weight:600}.fbsrow b{overflow-wrap:anywhere}
+.fbcontact{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;cursor:pointer}.fbcontact input{margin-top:3px;accent-color:var(--acc)}
+.fberr{color:#c0392b;font-weight:700;font-size:13.5px;text-align:center}
+.fbfoot{display:flex;align-items:center;gap:8px;margin-top:22px}
+.fbnav{border:0;background:none;font:inherit;font-weight:700;color:var(--mute);padding:10px 12px;cursor:pointer;border-radius:12px}.fbnav:hover{color:var(--ink);background:var(--panel)}
+.fbintro{text-align:center;padding:8px 0;position:relative}.fbintro h2{margin:14px 0 6px;font-size:25px;letter-spacing:-.02em}.fbintro .sub{max-width:40ch;margin:0 auto}
+.fbhero{width:84px;height:84px;margin:0 auto;border-radius:28px;display:grid;place-items:center;font-size:40px;background:linear-gradient(135deg,#ffe3cf,#ffd0b0);box-shadow:0 18px 34px -18px var(--glow);animation:bob 2.6s ease-in-out infinite}
+.fbhero.ok{background:linear-gradient(135deg,#1f9d74,#147a59);color:#fff;font-weight:800}
+.fbperks{list-style:none;padding:0;margin:18px auto 22px;display:grid;gap:8px;max-width:320px;text-align:left;font-size:14px;font-weight:600}
+.fbperks li{padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.fbgo{min-width:240px}
+.fbconf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.fbconf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:conf 1.6s ease-in forwards}
+@keyframes conf{to{transform:translateY(460px) rotate(540deg);opacity:0}}
+@media(max-width:520px){.fbfaces{gap:5px}.fbface{padding:10px 2px;font-size:11px}.fbfe{font-size:26px}.fbkinds{gap:6px}.fbkind{font-size:11.5px;padding:12px 4px}.fbnps{gap:3px}.fbn{font-size:12.5px;border-radius:9px}.fbsrow{grid-template-columns:96px 1fr}}
+@media(prefers-reduced-motion:reduce){.fbslide,.fbemoji,.fbhero,.fbconf i{animation:none}}
+.fbcard{display:flex;align-items:center;gap:14px;width:100%;margin:22px 0 0;padding:16px 18px;border-radius:22px;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--panel)),var(--panel));font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.fbcard:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px var(--glow)}.fbcf{font-size:32px;animation:bob 2.4s ease-in-out infinite}
+.fbcard b{display:block;font-size:15.5px}.fbcard small{color:var(--mute);font-weight:600;font-size:12.5px}.fbcgo{margin-left:auto;font-weight:800;color:var(--acc2);white-space:nowrap;font-size:14px}
+@media(max-width:520px){.fbcgo{display:none}}
+.regtop[hidden]{display:none!important}
+.fbintro .row{margin-top:20px}
 </style>
 </head>
 <body>
@@ -688,7 +733,7 @@ const chatRef = () => db.doc(`data/users/${uid}/chat`);
 const matchCol = () => profRef().collection('matches');
 const searchRef = () => db.doc(`ksearches/${uid}`);
 const schedRef = () => db.doc(`kschedules/${uid}`);
-const fbRef = () => db.doc(`kfeedback/${uid}`);
+const fbRef = () => db.doc(`feedback/${uid}`);
 let chatTimer;
 const saveChat = () => { clearTimeout(chatTimer); chatTimer = setTimeout(() => db && save(chatRef(), {turns:turns.filter(t => !t.local).slice(-60), updatedAt:Date.now()}), 400); };
 async function persistProfile() {
@@ -1131,7 +1176,8 @@ function openMatchesPage(push = true) {
       <a class="t4" href="${(() => { const r = readiness(); return r.sql == null && r.reg == null ? '/ars#practice' : (r.sql ?? 0) <= (r.reg ?? 0) ? '/ars#practice-sql' : '/ars#practice-credit-risk'; })()}" data-a="practise"><i>${I.mic}</i>${rd == null ? '<b class="go">Get ready</b><small>Practise interviews on ARS ↗</small>' : `<b>${rd}<small>/10</small></b><small>interview ready · practise ↗</small>`}</a>
     </div>
     <div class="mpf">${chip('all', 'All', open.length)}${chip('fit', `${thr}%+`, fit)}${chip('saved', 'Saved', all.filter(m => m.status === 'Saved').length)}${chip('applied', 'Applied', applied)}${all.some(m => m.status === 'Not interested') ? chip('hidden', 'Hidden') : ''}</div>
-    <div class="mplist">${body || `<p class="note" style="text-align:center;padding:30px 0">${mpFilter === 'applied' ? 'Roles you apply for move here.' : mpFilter === 'saved' ? 'Tap the heart on a role to save it.' : 'Nothing here yet.'}</p>`}</div>`;
+    <div class="mplist">${body || `<p class="note" style="text-align:center;padding:30px 0">${mpFilter === 'applied' ? 'Roles you apply for move here.' : mpFilter === 'saved' ? 'Tap the heart on a role to save it.' : 'Nothing here yet.'}</p>`}</div>
+    ${!myFeedback.length && open.length ? `<button type="button" class="fbcard" data-a="fb"><span class="fbcf">🤩</span><span><b>How's Kairo doing${myName ? ', ' + esc(myName.split(' ')[0]) : ''}?</b><small>1 minute · tap a face, speak or type</small></span><span class="fbcgo">Rate Kairo ›</span></button>` : ''}`;
   $('#mpSub').textContent = `Best fit first · updated ${feedInfo.updated || today()}`;
   if (pg.hidden) { pg.hidden = false; document.body.classList.add('mp-open'); pg.scrollTop = 0; if (push) try { history.pushState({mp:1}, '', '#matches'); } catch {} }
   for (const b of document.querySelectorAll('[data-mpf]')) b.onclick = () => { mpFilter = b.dataset.mpf; openMatchesPage(false); };
@@ -1173,7 +1219,6 @@ document.addEventListener('click', async e => {
   if (a === 'gaps') return startGaps();
   if (a === 'find') return send('Find my matches');
   if (a === 'reup') return $('#file').click();
-  if (a === 'all') return openShortlist();
   if (a === 'xlsx') return exportXlsx(b);
   if (a === 'pdf') return exportPdf(b);
   if (a === 'fb') return openFeedback();
@@ -1613,11 +1658,6 @@ async function startOver() {
   await persistProfile(); saveChat(); greeted = false; render(); scrollTo({top:0});
   track({}, {restarts:1}); toast('Fresh start — upload your resume');
 }
-function openShortlist() {
-  const arr = [...matches.values()].filter(m => jobOf(m)).sort((a, b) => b.match - a.match);
-  openSheet(`<h2>Shortlist</h2><p class="sub">${arr.length} roles · ${arr.filter(m => m.status === 'Applied').length} applied</p><div class="menu">${arr.map(m => { const j = jobOf(m); return `<button class="mi" data-id="${esc(m.id)}" data-a="prep"><span class="ring ${fitCls(m.match)}" style="--p:${clamp(m.match)}"><b>${clamp(m.match)}</b></span><div><b>${esc(j.title)}</b><small>${esc(j.company)} · ${esc(m.status || 'New')}</small></div></button>`; }).join('') || '<p class="note">Nothing yet.</p>'}</div>
-  ${arr.length ? `<div class="tools" style="margin-top:18px"><button class="tool" data-a="xlsx">${I.xls}Excel</button><button class="tool" data-a="pdf">${I.pdf}PDF</button></div>` : ''}`);
-}
 
 /* ---------- prep (20 fields) ---------- */
 function shareText(m) { const j = jobOf(m); return `${j.title} — ${j.company} (${j.location || ''})\nFit: ${m.match}% — ${m.why}\nApply: ${safeUrl(j.applyUrl) || safeUrl(j.sourceUrl) || 'careers site'}`; }
@@ -1658,31 +1698,99 @@ function openPrep(m) {
   if (!m.report) { m.report = r; saveMatch(m); }
 }
 /* ---------- feedback ---------- */
+/* ---------- feedback: a one-minute, step-by-step form (same shape as ARS, saved to feedback/<uid> with module "Kairo") ---------- */
+const FB_FACES = [['😞', 'Poor'], ['😐', 'Okay'], ['🙂', 'Good'], ['😃', 'Great'], ['🤩', 'Loved it']];
+const FB_USED = ['Resume check', 'Match %', 'Gaps (missing keywords)', 'Apply links', 'Tap to talk', 'Ask Kairo', 'Recruiter message', 'Excel / PDF download'];
+const FB_LIKED = ['Accurate matches', 'Real employer links', 'Talking instead of typing', 'Gaps I can fix', 'Clean and simple', 'Fast'];
+const FB_KINDS = [['idea', '💡', 'An idea to improve'], ['bug', '🛠️', 'Something went wrong'], ['missing', '➕', 'Something is missing']];
+const FB_WHERE = ['Sign in / register', 'Resume upload', 'Quick questions', 'Matches page', 'Job details / Apply', 'Tap to talk', 'Somewhere else'];
 function openFeedback() {
-  let rating = 0; const good = new Set(), bad = new Set();
-  const GOOD = ['Accurate matches','Smart questions','Fast','Easy to use','Great resume check','Useful exports'], BAD = ['Matches off target','Too few roles','Too many questions','Slow','Confusing','Want more countries'];
-  openSheet(`<h2>How's Kairo doing?</h2><p class="sub">Your feedback trains Kairo for everyone.</p>
-    <div class="lbl">Your rating</div><div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="star" data-s="${n}" aria-label="${n} stars">${I.star}</button>`).join('')}</div>
-    <div class="lbl">What worked</div><div class="seg">${GOOD.map(t => `<button class="opt" data-g="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
-    <div class="lbl">What to improve</div><div class="seg">${BAD.map(t => `<button class="opt" data-b="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
-    <div class="lbl">Anything else (optional)</div><textarea class="field" id="fbText" rows="3" placeholder="${dict ? 'Type, or use the mic in the chat' : 'Type here'}"></textarea>
-    <div class="row" style="margin-top:20px"><button class="btn p" id="fbSend">Send feedback</button></div>
-    ${(learnings.changelog || []).length ? `<div class="lbl">Improved from your feedback</div><ul class="flds">${learnings.changelog.slice(-3).reverse().map(c => `<li><b>${esc(c.date)}</b>${esc(c.text)}</li>`).join('')}</ul>` : ''}`);
+  const ans = {rating:0, used:[], liked:[], likedText:'', kind:'', where:'', text:'', nps:-1, contact:true};
+  const steps = ['rate', 'used', 'liked', 'improve', 'nps', 'send'];
+  const first = (myName || '').split(' ')[0];
+  let i = -1, stopVoice = null;
+  openSheet(`<div class="fbk"><div class="fbtop"><span class="fbstep" id="fbStep"></span></div><div class="fbprog" id="fbProg" hidden><i id="fbBar"></i></div><div class="fbstage" id="fbStage"></div>
+    <div class="fbfoot" id="fbFoot" hidden><button type="button" class="fbnav" id="fbBack">‹ Back</button><span style="flex:1"></span><button type="button" class="fbnav" id="fbSkip">Skip</button><button type="button" class="btn p fbnext" id="fbNext">Next ›</button></div></div>`);
+  const stage = $('#fbStage');
+  const chips = (list, key, multi) => `<div class="fbchips">${list.map(x => `<button type="button" class="opt" data-${multi ? 'm' : 'o'}="${key}" data-v="${esc(x)}" aria-pressed="${multi ? ans[key].includes(x) : ans[key] === x}">${esc(x)}</button>`).join('')}</div>`;
+  const head = (e, q, sub) => `<div class="fbhead"><span class="fbemoji" aria-hidden="true">${e}</span><h3>${esc(q)}</h3>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}</div>`;
+  const SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const voiceBox = (key, ph) => `<div class="fbvoice">${SRc ? `<button type="button" class="fbmic" data-voice="${key}" aria-pressed="false"><span class="fbdot"></span><span class="fbml">Tap to speak</span></button><p class="fblive" hidden></p>` : ''}<textarea class="field" data-ta="${key}" rows="3" maxlength="2000" placeholder="${esc(ph)}">${esc(ans[key])}</textarea></div>`;
+  function intro() {
+    $('#fbStep').textContent = ''; $('#fbProg').hidden = true; $('#fbFoot').hidden = true;
+    stage.innerHTML = `<div class="fbintro"><div class="fbhero"><span>💬</span></div><h2>${first ? esc(first) + ', how' : 'How'} is Kairo doing?</h2><p class="sub">Kairo is free and built for BAs like you. Tell us what works and what doesn't — we read every message and improve Kairo from it.</p>
+      <ul class="fbperks"><li>🕐 About 1 minute, 5 quick questions</li><li>${SRc ? '🎙️ Speak your answers or type them' : '⌨️ Type your answers'}</li><li>🔒 Only the app's owner reads it</li></ul><button type="button" class="btn p fbgo" id="fbStart">Start · about 1 minute</button></div>`;
+    $('#fbStart').onclick = () => go(0);
+  }
+  function go(n) {
+    if (stopVoice) stopVoice(); i = n; const k = steps[i];
+    $('#fbProg').hidden = false; $('#fbFoot').hidden = false; $('#fbBar').style.width = `${Math.round(100 * (i + 1) / steps.length)}%`;
+    $('#fbStep').textContent = i < steps.length - 1 ? `Question ${i + 1} of ${steps.length - 1} · about ${Math.max(5, (steps.length - 1 - i) * 12)} seconds left` : 'Last step';
+    $('#fbBack').style.visibility = i === 0 ? 'hidden' : 'visible'; $('#fbSkip').hidden = k === 'rate' || k === 'send';
+    $('#fbNext').textContent = k === 'send' ? 'Send feedback' : 'Next ›'; $('#fbNext').hidden = k === 'rate' || k === 'nps';
+    stage.classList.remove('fbslide'); void stage.offsetWidth; stage.classList.add('fbslide');
+    if (k === 'rate') stage.innerHTML = head('⭐', 'How was Kairo for you today?', 'Tap a face.') + `<div class="fbfaces">${FB_FACES.map(([e, l], j) => `<button type="button" class="fbface" data-face="${j + 1}" aria-pressed="${ans.rating === j + 1}"><span class="fbfe">${e}</span><span>${l}</span></button>`).join('')}</div>`;
+    else if (k === 'used') stage.innerHTML = head('🧭', 'What did you use?', 'Pick all that apply.') + chips(FB_USED, 'used', true);
+    else if (k === 'liked') stage.innerHTML = head('💚', 'What did you like most?', 'Pick any, then add a few words if you like.') + chips(FB_LIKED, 'liked', true) + voiceBox('likedText', 'For example: the gaps showed exactly which keywords to add…');
+    else if (k === 'improve') stage.innerHTML = head('🔧', 'What should we improve, or did something go wrong?', 'Choose one, then tell us in your own words.') + `<div class="fbkinds">${FB_KINDS.map(([id, e, l]) => `<button type="button" class="fbkind" data-kind="${id}" aria-pressed="${ans.kind === id}"><span class="fbfe">${e}</span><span>${l}</span></button>`).join('')}</div><div class="fbwhere" ${ans.kind === 'bug' ? '' : 'hidden'}><p class="fbq2">Where did it happen?</p>${chips(FB_WHERE, 'where', false)}</div>` + voiceBox('text', 'Tell us what to change, or what happened and what you expected…');
+    else if (k === 'nps') stage.innerHTML = head('🤝', 'Would you recommend Kairo to a fellow BA?', '0 = not at all, 10 = definitely.') + `<div class="fbnps">${Array.from({length:11}, (_, n) => `<button type="button" class="fbn ${n <= 6 ? 'lo' : n <= 8 ? 'mid' : 'hi'}" data-nps="${n}" aria-pressed="${ans.nps === n}">${n}</button>`).join('')}</div><div class="fbnpslbl"><span>Not likely</span><span>Very likely</span></div>`;
+    else {
+      const rows = [['Experience', ans.rating ? FB_FACES[ans.rating - 1].join(' ') : ''], ['Used', ans.used.join(', ')], ['Liked', [ans.liked.join(', '), ans.likedText].filter(Boolean).join(' · ')], [ans.kind ? FB_KINDS.find(x => x[0] === ans.kind)[2] : 'Comments', [ans.where, ans.text].filter(Boolean).join(' · ')], ['Would recommend', ans.nps >= 0 ? `${ans.nps} / 10` : '']].filter(r => r[1]);
+      stage.innerHTML = head('📨', 'Ready to send?', "Here's what you told us.") + `<div class="fbsum">${rows.map(([l, v]) => `<div class="fbsrow"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('') || '<p class="note">Nothing added yet — go back and pick at least a face.</p>'}</div>`
+        + (myEmail ? `<label class="fbcontact"><input type="checkbox" id="fbOk" ${ans.contact ? 'checked' : ''}><span>It's OK to contact me about this at ${esc(myEmail)}</span></label>` : '') + `<p class="fberr" id="fbErr" hidden></p>`;
+      if ($('#fbOk')) $('#fbOk').onchange = e => { ans.contact = e.target.checked; };
+    }
+    stage.querySelectorAll('[data-ta]').forEach(t => { t.oninput = () => { ans[t.dataset.ta] = t.value; }; });
+  }
+  function listen(btn) {
+    if (stopVoice) return stopVoice();
+    const key = btn.dataset.voice, ta = stage.querySelector(`[data-ta="${key}"]`), live = stage.querySelector('.fblive');
+    const r = new SRc(); r.lang = 'en-IN'; r.continuous = true; r.interimResults = true; let on = true;
+    const ui = v => { btn.classList.toggle('rec', v); btn.setAttribute('aria-pressed', v); btn.querySelector('.fbml').textContent = v ? 'Listening… tap when done' : 'Tap to speak'; if (!v && live) live.hidden = true; };
+    stopVoice = () => { on = false; stopVoice = null; try { r.stop(); } catch {} ui(false); };
+    r.onresult = e => { let it = ''; for (let j = e.resultIndex; j < e.results.length; j++) { if (e.results[j].isFinal) { ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + e.results[j][0].transcript.trim(); ans[key] = ta.value; } else it += e.results[j][0].transcript; } if (live) { live.textContent = it; live.hidden = !it; } };
+    r.onerror = e => { if (e.error === 'not-allowed') { btn.querySelector('.fbml').textContent = 'Microphone blocked — please type'; on = false; } };
+    r.onend = () => { if (on) { try { r.start(); return; } catch {} } if (stopVoice) { stopVoice = null; ui(false); } };
+    try { r.start(); ui(true); } catch { stopVoice = null; }
+  }
+  async function sendIt() {
+    if (!ans.rating && !ans.text.trim() && !ans.likedText.trim()) { const e = $('#fbErr'); e.hidden = false; e.textContent = 'Please pick a face or write a few words first.'; return; }
+    const btn = $('#fbNext'); btn.disabled = true; btn.textContent = 'Sending…';
+    const item = {at:Date.now(), module:'Kairo', from:'Kairo', rating:ans.rating, used:ans.used.slice(0, 10), liked:ans.liked.slice(0, 10), likedText:ans.likedText.trim().slice(0, 2000), kind:ans.kind, where:ans.where, text:ans.text.trim().slice(0, 2000), nps:ans.nps, name:myName || '', email:ans.contact ? (myEmail || '') : '', contact:!!(ans.contact && myEmail)};
+    try {
+      const ref = db.doc('feedback/' + uid), g = await ref.get(), items = ((g.exists && g.data()) || {}).items || [];
+      await ref.set({items:[...items, item].slice(-20)});
+      track(item.rating ? {rating:item.rating} : {}, {feedbacks:1}); myFeedback = [...myFeedback, item].slice(-40);
+      apiCall('agent', {op:'sync', trigger:'Feedback'}).catch(() => {});
+      thanks();
+    } catch { btn.disabled = false; btn.textContent = 'Send feedback'; const e = $('#fbErr'); e.hidden = false; e.textContent = "We couldn't send that just now. Check your connection and try again."; }
+  }
+  function thanks() {
+    $('#fbProg').hidden = true; $('#fbFoot').hidden = true; $('#fbStep').textContent = '';
+    const conf = Array.from({length:26}, () => `<i style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * .4).toFixed(2)}s;background:hsl(${Math.round(Math.random() * 360)} 85% 60%)"></i>`).join('');
+    stage.innerHTML = `<div class="fbconf" aria-hidden="true">${conf}</div><div class="fbintro"><div class="fbhero ok"><span>✓</span></div><h2>Thank you${first ? ', ' + esc(first) : ''}!</h2><p class="sub">Your feedback goes straight to the person who builds Kairo. Every message is read.</p>
+      <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn p" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin)}">Share Kairo on LinkedIn</a><a class="btn o" href="/ars#practice">Practise interviews on ARS</a></div>
+      <button type="button" class="fbnav" id="fbClose" style="margin-top:14px">Close</button></div>`;
+    $('#fbClose').onclick = closeSheet; speak(`Thank you${first ? ', ' + first : ''}! Every message is read.`);
+  }
   $('#sheetBody').onclick = e => {
-    const s = e.target.closest('[data-s]'); if (s) { rating = Number(s.dataset.s); for (const x of document.querySelectorAll('.star')) x.classList.toggle('on', Number(x.dataset.s) <= rating); return; }
-    const g = e.target.closest('[data-g]'); if (g) { const t = g.dataset.g; good.has(t) ? good.delete(t) : good.add(t); g.setAttribute('aria-pressed', good.has(t)); return; }
-    const b = e.target.closest('[data-b]'); if (b) { const t = b.dataset.b; bad.has(t) ? bad.delete(t) : bad.add(t); b.setAttribute('aria-pressed', bad.has(t)); }
+    const t = e.target;
+    const f = t.closest('[data-face]'); if (f) { ans.rating = Number(f.dataset.face); stage.querySelectorAll('.fbface').forEach(x => x.setAttribute('aria-pressed', x === f)); return setTimeout(() => go(i + 1), 350); }
+    const np = t.closest('[data-nps]'); if (np) { ans.nps = Number(np.dataset.nps); stage.querySelectorAll('.fbn').forEach(x => x.setAttribute('aria-pressed', x === np)); return setTimeout(() => go(i + 1), 350); }
+    const m = t.closest('[data-m]'); if (m) { const arr = ans[m.dataset.m], v = m.dataset.v, k = arr.indexOf(v); k >= 0 ? arr.splice(k, 1) : arr.push(v); m.setAttribute('aria-pressed', k < 0); return; }
+    const o = t.closest('[data-o]'); if (o) { ans[o.dataset.o] = o.dataset.v; o.parentNode.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === o)); return; }
+    const kd = t.closest('[data-kind]'); if (kd) { ans.kind = kd.dataset.kind; stage.querySelectorAll('.fbkind').forEach(x => x.setAttribute('aria-pressed', x === kd)); stage.querySelector('.fbwhere').hidden = ans.kind !== 'bug'; return; }
+    const vb = t.closest('[data-voice]'); if (vb) return listen(vb);
+    if (t.closest('#fbBack')) return go(Math.max(0, i - 1));
+    if (t.closest('#fbSkip')) return go(i + 1);
+    if (t.closest('#fbNext')) return steps[i] === 'send' ? sendIt() : go(i + 1);
   };
-  $('#fbSend').onclick = async () => {
-    if (!rating && !good.size && !bad.size && !$('#fbText').value.trim()) return toast('Tap a star or a tag');
-    await addFeedback({rating:rating || null, tags:[...good, ...[...bad].map(x => 'Improve: ' + x)], text:$('#fbText').value.trim(), source:'form'});
-    closeSheet(); toast('Thank you — feedback received'); saveChat();
-  };
+  const prevStop = window.__askStop; window.__askStop = () => { if (stopVoice) stopVoice(); if (prevStop) prevStop(); };
+  intro();
 }
-async function addFeedback(entry) { track(entry.rating ? {rating:entry.rating} : {}, {feedbacks:1}); myFeedback = [...myFeedback, {...entry, at:Date.now()}].slice(-40); await save(fbRef(), {entries:myFeedback, updatedAt:Date.now()}); }
 let allFb = [];
 async function loadOwnerStats() {
-  try { const s = await db.collection('kfeedback').get(); allFb = s.docs.flatMap(d => d.data().entries || []); const rated = allFb.filter(f => f.rating), avg = rated.length ? (rated.reduce((a, f) => a + f.rating, 0) / rated.length).toFixed(1) : '—'; const el = $('#ownStats'); if (el) el.textContent = `${s.size} people · ${allFb.length} responses · ${avg}/5${learnings.updated ? ' · learned ' + learnings.updated : ''}`; } catch {}
+  try { const s = await db.collection('feedback').get(); allFb = s.docs.flatMap(d => (d.data().items || []).filter(x => x.module === 'Kairo')); const rated = allFb.filter(f => f.rating), avg = rated.length ? (rated.reduce((a, f) => a + f.rating, 0) / rated.length).toFixed(1) : '—'; const el = $('#ownStats'); if (el) el.textContent = `${new Set(s.docs.filter(d => (d.data().items || []).some(x => x.module === 'Kairo')).map(d => d.id)).size} people · ${allFb.length} responses · ${avg}/5${learnings.updated ? ' · learned ' + learnings.updated : ''}`; } catch {}
 }
 
 /* ---------- usage analytics ---------- */
@@ -1690,9 +1798,11 @@ const usageRef = () => db.doc(`kusage/${uid}`);
 function track(patch = {}, inc = {}) {
   if (!db || !uid) return;
   usage = {...usage, ...patch}; for (const k in inc) usage[k] = (Number(usage[k]) || 0) + inc[k];
+  if ((patch.stage && patch.stage > (track.st || 0)) || inc.applyClicks || inc.resumeUploads) { track.st = patch.stage || track.st; clearTimeout(track.s); track.s = setTimeout(sheetSync, 4000); }
   usage.lastSeen = Date.now();
   clearTimeout(track.t); track.t = setTimeout(() => save(usageRef(), usage), 900);
 }
+function sheetSync(trigger) { if (typeof guest !== 'undefined' && guest) return; apiCall('agent', {op:'sync', trigger:trigger || 'Activity'}).catch(() => {}); }
 const STAGES = ['Visited', 'Uploaded resume', 'Resume checked', 'Gaps filled', 'Saw matches', 'Applied'];
 const tc = n => { n = String(n || '').trim(); return n && (n === n.toUpperCase() || n === n.toLowerCase()) ? n.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()) : n; };
 async function openInsights() {
@@ -1973,6 +2083,7 @@ render();
   uid = await user.id(); if (!uid) return gate();
   try { const me = await user.me(); if (me) { myName = tc(me.name || ''); myEmail = me.email || ''; } } catch {}
   isOwner = !!(await user.isOwner().catch(() => false));
+  if (isOwner) setTimeout(() => sheetSync('Admin visit'), 3000);
   if (myName) $('#hiName').textContent = `Hi ${myName.split(' ')[0]},`;
   { const ini = (myName || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase(); if (ini) { const mb = $('#menuBtn'); mb.textContent = ini; mb.classList.add('me'); mb.title = 'Account · Start over · Sign out'; } }
   try {
@@ -1980,7 +2091,7 @@ render();
     if (ps.exists) { const d = ps.data(); profile = {...profile, ...d, prefs:{...DEF, ...(d.prefs || {})}, fields:Array.isArray(d.fields) ? [...d.fields] : profile.fields, answered:{...(d.answered || {})}}; hunt = d.hunt || null; }
     if (cs.exists) turns = [...(cs.data().turns || [])];
     if (ss.exists) { const {resumeText, prefs, fields, ...rest} = ss.data(); schedule = {...rest}; }
-    if (fs.exists) myFeedback = [...(fs.data().entries || [])];
+    if (fs.exists) myFeedback = (fs.data().items || []).filter(x => x.module === 'Kairo');
     if (ls.exists) learnings = {...ls.data()};
   } catch {}
   try { const a = await db.doc('attempts/' + uid).get(); ars = a.exists ? a.data() : null; } catch {}
@@ -1995,7 +2106,7 @@ render();
   try { const pj = JSON.parse(sessionStorage.getItem('kairoPending') || 'null'); sessionStorage.removeItem('kairoPending');
     var didPending = false;
     let jr = null; try { jr = sessionStorage.getItem('kairoJustReg'); sessionStorage.removeItem('kairoJustReg'); } catch {}
-    if (jr) { await agentReady; window.__justReg = true; }
+    if (jr) { await agentReady; window.__justReg = true; sheetSync('Registration'); }
     if (pj && pj.text && (!profile.resumeText || !turns.length)) { profile.resumeText = pj.text; profile.fileName = pj.fileName; turns = [...(jr ? [{role:'assistant', local:true, content:`🎉 Welcome${myName ? ', ' + myName.split(' ')[0] : ''}! You're registered${AGENT.mail ? ` — a welcome email is on its way to ${jr}` : ''}.`}] : []), {role:'file', name:pj.fileName}]; render(); await persistProfile(); await assess(); didPending = true; }
   } catch {}
   try { const ms = await matchCol().get(); for (const d of ms.docs) matches.set(d.id, {...d.data(), id:d.id}); } catch {}
