@@ -208,6 +208,9 @@ body.mp-open{overflow:hidden}body.mp-open .dock{display:none}
 .dli{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;font-size:10px;font-weight:800;color:#fff;letter-spacing:.04em}.dli.x{background:#1d7a46}.dli.p{background:#c8361d}
 @media(max-width:520px){.dlt{display:none}.dl summary{width:42px;padding:0!important;justify-content:center}}
 /* Ask Kairo */
+.askstate{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:800;color:var(--acc)}.askstate .rec{width:10px;height:10px;border-radius:50%;background:#e5372b;animation:ping 1.2s infinite}
+.askmic.live{width:54px;height:54px;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent);animation:pulseMic 1.2s ease-in-out infinite}
+@keyframes pulseMic{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--acc) 10%,transparent)}}
 .askfab{background:none!important;box-shadow:none!important;padding:0!important;height:auto!important;gap:0!important;flex-direction:column;align-items:center}
 .askfab .bot{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a2a52,#1a1426);box-shadow:0 14px 30px -10px rgba(30,15,40,.6),0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);animation:bob 2.4s ease-in-out infinite}
 .askfab .bot svg{width:54px;height:54px}
@@ -428,12 +431,43 @@ body.chat-on:not(.mp-open) .askfab{display:none}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){.float{display:none}.hero h1{font-size:clamp(34px,9.5vw,44px)!important}.arslink{padding:7px 11px}.hbtn{width:38px;height:38px}.float span{font-size:11px;padding:6px 10px}.float span:nth-child(n+9){display:none}.float{-webkit-mask-image:radial-gradient(ellipse 70% 34% at 50% 52%,transparent 60%,#000 95%);mask-image:radial-gradient(ellipse 70% 34% at 50% 52%,transparent 60%,#000 95%)}.orbbtn{width:176px;height:176px}.orbbtn .orb{--s:116px}.col{padding:0 16px}.deck{margin:0 0 12px}.m.st{padding-left:0}.bar{grid-template-columns:92px 1fr 30px}.scan .sh{gap:14px}.ring.big{width:96px;height:96px}.ring.big b{font-size:28px}.card{padding:18px}}
+.talk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);pointer-events:none}
+.talk>*{pointer-events:auto}
+.talkrow{display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(30,15,40,.55)}
+.talkbtn{display:flex;align-items:center;gap:12px;padding:4px 20px 4px 4px;border:0;border-radius:999px;background:linear-gradient(135deg,#2a1d3a,#1a1426);color:#fff;font:inherit;cursor:pointer;text-align:left;min-height:60px}
+.talkbtn .bot{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.talkt{display:flex;flex-direction:column;line-height:1.15}.talkt b{font-size:15px;font-weight:800}.talkt small{font-size:11.5px;opacity:.72;font-weight:600}
+.talkkb{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.talk.live .talkbtn{background:linear-gradient(135deg,#ff7a2f,#e2551a)}
+.talk.live .talkbtn .bot{animation:none;box-shadow:0 0 0 0 rgba(255,122,47,.6);animation:talkpulse 1.2s ease-out infinite}
+@keyframes talkpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.talkbub{max-width:min(460px,calc(100vw - 32px));padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(30,15,40,.5);font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.talkbub p{margin:0}.talkbub .you{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}.talkbub .x{float:right;margin:-4px -6px 0 8px;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;line-height:1}
+body.sheet-on .talk,body.chat-on:not(.mp-open) .talk{display:none}
+body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+@media(max-width:520px){.talkbtn{min-height:54px;padding-right:16px}.talkt b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.talk.live .talkbtn .bot{animation:none}}
+.mcap{margin:30px 0 0;width:100%;text-align:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.marq .md i,.marq .mc i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;flex:none}
+.marq .md i{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.marq .mc i{background:color-mix(in srgb,#1f9d74 16%,transparent);color:#1f9d74}
+.marq .md .ic,.marq .mc .ic{width:16px;height:16px}
+.brand .bt small.on{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;color:#1f9d74}
+.ldot{flex:none;width:7px;height:7px;border-radius:50%;background:#1f9d74;box-shadow:0 0 0 0 rgba(31,157,116,.55);animation:ldot 1.8s ease-out infinite}
+@keyframes ldot{0%{box-shadow:0 0 0 0 rgba(31,157,116,.55)}100%{box-shadow:0 0 0 8px rgba(31,157,116,0)}}
+.regtop{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#ff8a3d,#e2551a)!important;position:relative;overflow:hidden}
+.regtop .ic{width:17px;height:17px}.regtop .sm{display:none}
+.regtop::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+@media(max-width:520px){.regtop{display:inline-flex!important;height:38px;min-height:38px!important;padding:0 13px!important;font-size:13px!important}.regtop .lg{display:none}.regtop .sm{display:inline}body.guest .arslink span{display:none}body.guest .arslink{width:38px;padding:0!important;justify-content:center}.brand .bt small.on{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.ldot,.regtop::after{animation:none}}
+.hero .mcap{margin:28px 0 0}.hero .mcap+.marq{margin-top:10px}
 </style>
 </head>
 <body>
 <header class="top"><div class="col">
   <div class="row">
-    <button class="brand" id="homeBtn" aria-label="Kairo home — start over"><span class="orb" id="hOrb" style="--s:32px"></span><span class="bt"><b>Kairo</b><small>BA job agent</small></span></button>
+    <button class="brand" id="homeBtn" aria-label="Kairo home — start over"><span class="orb" id="hOrb" style="--s:32px"></span><span class="bt"><b>Kairo</b><small id="liveN">BA job agent</small></span></button>
     <span class="sp"></span>
     <a class="arslink" id="arsLink" href="/ars" title="ARS Learning Academy: practise BA, SQL and regulatory reporting interview questions"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg><span class="lg">Practise questions</span><span class="sm">Practise</span></a>
     <button class="btn p regtop" id="regTop" type="button" hidden>Register free</button>
@@ -455,18 +489,17 @@ body.chat-on:not(.mp-open) .askfab{display:none}
     <h1 id="heroH"><span id="hiName"></span>Your next<br><em id="roleWord">role</em><span class="caret"></span></h1>
     <p class="lead">Drop your resume. I'll find the roles that truly fit — you just talk.</p>
     <button class="up" id="heroUp"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload resume</button>
-    <button type="button" class="askinline" data-askbot aria-label="Ask me anything — tap and speak"><span class="bot sm"><svg viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="6" r="4" fill="#ff7a2f"/><rect x="10" y="14" width="44" height="34" rx="14" fill="#fff"/><rect x="15" y="20" width="34" height="20" rx="10" fill="#241a35"/><g class="eyes"><circle cx="25" cy="30" r="4" fill="#7ef0c4"/><circle cx="39" cy="30" r="4" fill="#7ef0c4"/></g><path d="M27 36q5 3 10 0" stroke="#7ef0c4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="54" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="22" y="48" width="20" height="9" rx="4.5" fill="#fff"/></svg></span><span class="botsay">Ask me anything</span></button>
     <div class="live" id="live" aria-hidden="true"></div>
     <div class="vals"><div class="v1"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i>Find roles<small>80%+ fit</small></div><a class="v2" href="/ars" id="valPrac"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg></i>Practise<small>AI interviews</small></a><a class="v3" href="/ars#exam" id="valCert"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></i>Get certified<small>60-min exam</small></a></div>
-    <div class="marq" id="marq" aria-hidden="true"></div>
+    <p class="mcap">Roles I search · cities I cover</p><div class="marq" id="marq" aria-hidden="true"></div>
     <div class="dropzone" id="dropzone" aria-hidden="true"><span>Drop it anywhere</span></div>
   </section>
   <section id="stream" aria-live="polite"></section>
 </main>
 
-<button class="askfab" id="askFab" type="button" aria-label="Ask me anything — tap and speak"><span class="bot" aria-hidden="true"><svg viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="6" r="4" fill="#ff7a2f"/><rect x="10" y="14" width="44" height="34" rx="14" fill="#fff"/><rect x="15" y="20" width="34" height="20" rx="10" fill="#241a35"/><g class="eyes"><circle cx="25" cy="30" r="4" fill="#7ef0c4"/><circle cx="39" cy="30" r="4" fill="#7ef0c4"/></g><path d="M27 36q5 3 10 0" stroke="#7ef0c4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="54" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="22" y="48" width="20" height="9" rx="4.5" fill="#fff"/></svg></span><span class="botsay">Ask me anything</span></button>
+<div class="talk" id="talk"><div class="talkbub" id="talkBub" role="status" aria-live="polite" hidden></div><div class="talkrow"><button type="button" class="talkbtn" id="talkBtn" aria-label="Tap to talk to Kairo"><span class="bot sm"><svg viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="6" r="4" fill="#ff7a2f"/><rect x="10" y="14" width="44" height="34" rx="14" fill="#fff"/><rect x="15" y="20" width="34" height="20" rx="10" fill="#241a35"/><g class="eyes"><circle cx="25" cy="30" r="4" fill="#7ef0c4"/><circle cx="39" cy="30" r="4" fill="#7ef0c4"/></g><path d="M27 36q5 3 10 0" stroke="#7ef0c4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="54" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="22" y="48" width="20" height="9" rx="4.5" fill="#fff"/></svg></span><span class="talkt"><b id="talkT">Tap to talk</b><small id="talkS">Ask or tell Kairo anything</small></span></button><button type="button" class="talkkb" id="talkKb" aria-label="Type a question instead" title="Type instead"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></button></div></div>
 <section class="mpage" id="mpage" hidden aria-label="Your matches">
-  <header class="mph"><div class="col mphin"><button type="button" class="mpback" id="mpBack" aria-label="Back to Kairo"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mpt"><b>Your matches</b><small id="mpSub">Best fit first</small></div><span style="flex:1"></span><button type="button" class="mpic botic" data-askbot title="Ask me anything" aria-label="Ask me anything"><span class="bot xs"><svg viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="6" r="4" fill="#ff7a2f"/><rect x="10" y="14" width="44" height="34" rx="14" fill="#fff"/><rect x="15" y="20" width="34" height="20" rx="10" fill="#241a35"/><g class="eyes"><circle cx="25" cy="30" r="4" fill="#7ef0c4"/><circle cx="39" cy="30" r="4" fill="#7ef0c4"/></g><path d="M27 36q5 3 10 0" stroke="#7ef0c4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="54" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="22" y="48" width="20" height="9" rx="4.5" fill="#fff"/></svg></span></button><button type="button" class="mpic" id="mpHome" title="Back to home (fresh start)" aria-label="Back to home"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button><button type="button" class="mpic" id="mpOut" title="Log out" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button><details class="dl"><summary class="btn p" aria-label="Download your matches"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="dlt">Download</span></summary><div class="dlm"><button type="button" data-a="xlsx"><span class="dli x">XLS</span><div><b>Excel</b><small>Every role, sortable</small></div></button><button type="button" data-a="pdf"><span class="dli p">PDF</span><div><b>PDF</b><small>Clean summary to share</small></div></button></div></details></div></header>
+  <header class="mph"><div class="col mphin"><button type="button" class="mpback" id="mpBack" aria-label="Back to Kairo"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mpt"><b>Your matches</b><small id="mpSub">Best fit first</small></div><span style="flex:1"></span><button type="button" class="mpic" id="mpHome" title="Back to home (fresh start)" aria-label="Back to home"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button><button type="button" class="mpic" id="mpOut" title="Log out" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button><details class="dl"><summary class="btn p" aria-label="Download your matches"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="dlt">Download</span></summary><div class="dlm"><button type="button" data-a="xlsx"><span class="dli x">XLS</span><div><b>Excel</b><small>Every role, sortable</small></div></button><button type="button" data-a="pdf"><span class="dli p">PDF</span><div><b>PDF</b><small>Clean summary to share</small></div></button></div></details></div></header>
   <div class="col" id="mpBody"></div>
 </section>
 <div class="dock" id="dock" hidden><div class="col">
@@ -813,7 +846,6 @@ function answer(t) {
     if (last && /which one should I change/.test(last.content || '')) { const g = fieldFromText(x); if (g) { turns.push({role:'user', content:t}); return changeOne(g); } }
     const m2 = x.match(/^(change|update|edit|fix)\s+(my\s+)?(.+)$/); if (m2 && profile.scan) { const g = fieldFromText(m2[3]); if (g) { turns.push({role:'user', content:t}); return changeOne(g); } }
   }
-  if (/^save kairo on whatsapp$/.test(x) && AGENT.wa) { window.open(`https://wa.me/${AGENT.wa}?text=${encodeURIComponent(`Hi Kairo! I've just registered${myName ? ' — ' + myName : ''}. Saving this chat for job updates.`)}`, '_blank'); return; }
   if (/^(something else|other|let me say)$/.test(x)) { if (dict) return startMic(); return openTyper(); }
   if (mode === 'gaps') return gapAnswer(t);
   if (/^choose file$/.test(x) || /(upload|update|new).*(resume|cv)/.test(x)) return $('#file').click();
@@ -849,7 +881,7 @@ async function assess() {
     const r = quickScan(); profile.scan = r; track({stage:Math.max(usage.stage || 0, 2), headline:r.headline, years:r.years || null});
   turns.push({role:'scan', snap:{...r}});
   const pg = pendingGaps().length;
-  turns.push({role:'assistant', content:`Lovely${myName ? ', ' + myName.split(' ')[0] : ''} — ${r.years ? `${r.years} years` : 'great experience'}${r.headline && r.headline !== 'Your profile' ? ` as a ${r.headline}` : ''}. ${pg ? `${pg} quick taps and I'll find your fit.` : 'Your profile is ready.'}\nOPTIONS: ${pg ? `Answer ${pg} questions` : 'Find my matches'} | Upload updated resume${window.__justReg && AGENT.wa ? ' | Save Kairo on WhatsApp' : ''}`});
+  turns.push({role:'assistant', content:`Lovely${myName ? ', ' + myName.split(' ')[0] : ''} — ${r.years ? `${r.years} years` : 'great experience'}${r.headline && r.headline !== 'Your profile' ? ` as a ${r.headline}` : ''}. ${pg ? `${pg} quick taps and I'll find your fit.` : 'Your profile is ready.'}\nOPTIONS: ${pg ? `Answer ${pg} questions` : 'Find my matches'} | Upload updated resume`});
   await persistProfile(); render(); saveChat(); speak(splitOpts(turns[turns.length - 1].content).body + (pg ? ' Shall we start? Just say yes.' : ''));
 }
 
@@ -907,11 +939,14 @@ function bands(y) {
   if (y < 10) return ['₹15–22 L', '₹22–30 L', '₹30–40 L', '₹40 L+'];
   return ['₹25–35 L', '₹35–45 L', '₹45–60 L', '₹60 L+'];
 }
+const DESIGS = ['AVP – Business Analyst', 'Principal Business Analyst', 'Lead Business Analyst', 'Senior Business Analyst', 'Business Analyst', 'Senior Analyst', 'Regulatory Reporting BA', 'Data / SQL Business Analyst'];
+const HUBS = ['Delhi NCR', 'Pune', 'Bengaluru', 'Mumbai', 'Hyderabad', 'Chennai', 'Kolkata', 'Gurugram', 'Noida'];
+const NCR = ['delhi', 'ncr', 'gurugram', 'gurgaon', 'noida', 'faridabad', 'ghaziabad'];
 function quickScan() {
   const q = localScan(profile.resumeText), r = readiness(), known = profile.answered, p = profile.prefs;
   const total = r.totalExp != null && r.totalExp !== '' ? Number(r.totalExp) : q.years;
-  const roles = ['Senior Business Analyst', 'Lead Business Analyst', 'Regulatory Reporting BA', 'Data / SQL Business Analyst', 'Credit Risk BA', 'Product Owner'];
-  const cities = [...new Set([q.location, 'Bengaluru', 'Pune', 'Gurugram', 'Noida', 'Mumbai', 'Hyderabad'].filter(Boolean))].slice(0, 6).concat(['Remote', 'Open to relocate']);
+  const roles = DESIGS;
+  const cities = [...new Set([q.location && !/gurugram|noida|delhi/i.test(q.location) ? q.location : '', ...HUBS].filter(Boolean))].slice(0, 9).concat(['Remote', 'Open to relocate']);
   const exp = ['0–3 yrs', '3–6 yrs', '6–10 yrs', '10–15 yrs', '15+ yrs'];
   const asks = [
     {key:'roles', label:'Target designation', why:'Decides which roles I match', prefKey:'roles', multi:true, question:'Which designation are you targeting?', options:roles},
@@ -948,7 +983,7 @@ async function send(text) {
 let feedInfo = {};
 const hue = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const avatar = c => `<span class="av" style="--h:${hue(c)}">${esc(String(c || '?').replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?')}</span>`;
-const BUBBLES = ["Hi, I'm Kairo 👋", 'Tap me to talk', 'Teradata? Oracle? Love it.', 'Your next role awaits ✨', 'No typing needed 🎙️'];
+const BUBBLES = ["Hi, I'm Kairo 👋", 'Tap me for a quick intro', 'Teradata? Oracle? Love it.', 'Your next role awaits ✨', 'No typing needed 🎙️'];
 let liveT = null;
 function startLiveHero() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -973,11 +1008,10 @@ function startLiveHero() {
 }
 function fillMarquee() {
   const el = document.getElementById('marq'); if (!el) return;
-  const live = [...jobs.values()].filter(j => j.status !== 'closed').map(j => [j.company, `${j.title.split(/[,(–-]/)[0].trim().slice(0, 34)} · ${String(j.location || '').split(/[,·]/)[0]}`]);
-  const base = live.length >= 4 ? live : CHIPS.map(([t]) => ['', t]);
-  const row = (arr, r, t) => `<div class="mrow${r ? ' r' : ''}" style="--t:${t}s">${[...arr, ...arr].map(([c, x]) => `<span>${c ? avatar(c) : ''}${esc(x)}</span>`).join('')}</div>`;
-  const half = Math.ceil(base.length / 2);
-  el.innerHTML = row(base.slice(0, half).concat(base.slice(0, half)), false, 40) + row(base.slice(half).concat(base.slice(half)), true, 46);
+  const pin = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  const tag = '<svg class="ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>';
+  const row = (arr, icon, cls, r, t) => `<div class="mrow${r ? ' r' : ''}" style="--t:${t}s">${[...arr, ...arr].map(x => `<span class="${cls}"><i>${icon}</i>${esc(x)}</span>`).join('')}</div>`;
+  el.innerHTML = row(DESIGS, tag, 'md', false, 44) + row(HUBS, pin, 'mc', true, 38);
 }
 async function loadFeed() {
   try {
@@ -986,6 +1020,8 @@ async function loadFeed() {
     for (const j of d.jobs || []) if (j && j.id) jobs.set(j.id, j);
   } catch {}
   fillMarquee();
+  { const n = [...jobs.values()].filter(j => j.status !== 'closed').length, el = $('#liveN');
+    if (el && n) { el.innerHTML = `<i class="ldot"></i>${n} role${n > 1 ? 's' : ''} live · verified`; el.title = `Checked on the employers' own careers sites${feedInfo.updated ? ' · updated ' + feedInfo.updated : ''}`; el.classList.add('on'); } }
   if (!liveT && !window.__liveStarted) { window.__liveStarted = true; startLiveHero(); }
 }
 function myYears() { const r = readiness(); if (r.totalExp != null && r.totalExp !== '') return Number(r.totalExp); const p = profile.prefs; if (profile.scan && profile.scan.years) return profile.scan.years; return p.expMin != null && p.expMax != null ? (p.expMin + p.expMax) / 2 : null; }
@@ -1009,7 +1045,7 @@ function scoreJob(j) {
   const y = myYears(); let ex = 10;
   if (y != null && j.expMin != null) { const hi = j.expMax != null ? j.expMax : j.expMin + 8; ex = y >= j.expMin && y <= hi + 2 ? 15 : y >= j.expMin - 2 ? 9 : 2; }
   const locs = (p.locations || []).map(s => s.toLowerCase()), jl = String(j.location || '').toLowerCase(), remote = /remote/.test(jl + ' ' + String(j.workMode || '').toLowerCase());
-  let lc = !locs.length ? 7 : locs.some(c => c && !/remote|relocate/.test(c) && jl.includes(c.split(/[ ,]/)[0])) ? 10 : locs.includes('remote') && remote ? 10 : locs.some(c => /relocate/.test(c)) ? 7 : 2;
+  let lc = !locs.length ? 7 : locs.some(c => c && !/remote|relocate/.test(c) && (/ncr/.test(c) ? NCR.some(w => jl.includes(w)) : jl.includes(c.split(/[ ,]/)[0]))) ? 10 : locs.includes('remote') && remote ? 10 : locs.some(c => /relocate/.test(c)) ? 7 : 2;
   if (/remote/i.test(p.workMode || '') && !remote) lc = Math.min(lc, 5);
   const dbs = [...(p.sqlDbs || []), ...q.skills].map(x => String(x).toLowerCase());
   const jdb = ['teradata', 'oracle', 'snowflake', 'sql server'].filter(d => text.includes(d)), dbHit = jdb.filter(d => dbs.includes(d)).length;
@@ -1210,8 +1246,8 @@ async function exportPdf(btn) {
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html) { document.body.classList.add('sheet-on'); $('#sheetBody').innerHTML = html; $('#sheetBody').onclick = null; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; }
-function closeSheet() { document.body.classList.remove('sheet-on'); $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
+function openSheet(html) { if (window.__talkStop) window.__talkStop(); document.body.classList.add('sheet-on'); $('#sheetBody').innerHTML = html; $('#sheetBody').onclick = null; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; }
+function closeSheet() { if (window.__askStop) { window.__askStop(); window.__askStop = null; } document.body.classList.remove('sheet-on'); $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
 $('#scrim').onclick = closeSheet;
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('on')) { e.preventDefault(); closeSheet(); } });
 $('#menuBtn').onclick = () => {
@@ -1371,9 +1407,9 @@ function openAuth(tab) {
 }
 function enterGuest() {
   guest = true; $('#dock').hidden = true;
-  const al = $('#arsLink'); al.innerHTML = `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Sign in</span>`; al.href = '#'; al.onclick = e => { e.preventDefault(); openAuth('in'); };
+  const al = $('#arsLink'); al.innerHTML = `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Sign in</span>`; al.href = '#'; al.title = 'Sign in'; al.setAttribute('aria-label', 'Sign in'); al.onclick = e => { e.preventDefault(); openAuth('in'); };
   $('#menuBtn').hidden = true; 
-  $('#regTop').hidden = false; $('#regTop').onclick = () => openAuth('reg');
+  document.body.classList.add('guest'); $('#regTop').hidden = false; $('#regTop').innerHTML = `<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span class="lg">Register free</span><span class="sm">Register</span>`; $('#regTop').onclick = () => openAuth('reg');
   for (const id of ['#valPrac', '#valCert']) $(id).onclick = e => { e.preventDefault(); openAuth('reg'); };
   $('#homeBtn').onclick = () => scrollTo({top:0, behavior:'smooth'});
   $('#file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) guestResume(f); };
@@ -1419,8 +1455,9 @@ const KB = [
   {k:/exam|certif/, a:"The 60-minute exam is in ARS — pass it to earn your certificate. Tap “Practise”, then “60-min exam” at the top of ARS.", act:'practise'},
   {k:/sql lab|teradata|oracle|query|console/, a:"In ARS open “SQL Lab” to run Teradata and Oracle SQL on practice data — use “Full screen” on the console to give it the whole screen.", act:'practise'},
   {k:/download|excel|pdf|export/, a:"On the Matches page tap “Download” at the top right and choose Excel or PDF.", act:'download'},
-  {k:/mic|microphone|voice|speak|listen|talk/, a:"Tap the orange mic at the bottom right, or just speak when I’m listening. If your browser asks, choose Allow. In Chrome you can also click the icon left of the address bar, then Microphone, then Allow."},
-  {k:/mute|quiet|stop talking|sound|speaker/, a:"Tap the speaker icon at the top right to turn my voice off or on.", act:'voice_off'},
+  {k:/(voice|sound|speaker|talking|speak).{0,12}\b(on|back|unmute)\b|\bunmute/, a:"Done — my voice is on. Tap the speaker icon at the top right any time to mute me.", act:'voice_on'},
+  {k:/mute|quiet|stop talking|(voice|sound|speaker).{0,12}\boff\b/, a:"Done — I’ll stay quiet. Tap the speaker icon at the top right to turn my voice back on.", act:'voice_off'},
+  {k:/mic|microphone|speak|listen|talk/, a:"Tap “Tap to talk” at the bottom of the screen, say what you need, then tap it again when you’re done — I’ll take it from there. If your browser asks, choose Allow (or click the icon left of the address bar → Microphone → Allow)."},
   {k:/change.*(answer|preference|city|cities|salary|package|designation)|edit.*answer/, a:"Sure — tap “Change an answer”, pick the one to update, and I’ll ask just that question again.", act:'change_answers'},
   {k:/(open|show|view|details?).*(option|role|job|match)|(option|role) (one|two|three|\d)/, a:"Once your matches are ready, just say “open role 1”, “apply to role 2” or “save the third one” and I’ll do it. Let’s find your matches first.", act:'show_matches'},
   {k:/recruiter|hiring (team|manager)|\bhr\b|linked ?in|contact (person|details)|referral|reach out|connect with/, a:"Open a role’s Details on the Matches page and scroll to “Message the hiring team”. Tap “Copy message” for a ready note, then “Find recruiters on LinkedIn” — it opens a LinkedIn search for that company’s recruiters, where you can send it. Kairo doesn’t store personal recruiter contacts.", act:'show_matches'},
@@ -1428,7 +1465,7 @@ const KB = [
   {k:/privacy|private|data|safe|secure|who can see|delete/, a:"Your resume and answers are visible only to you. The admin sees anonymous usage counts only, and your data is deleted 10 days after you register — you can register again any time."},
   {k:/free|cost|price|pay|charge|fees/, a:"Kairo and ARS are free to use."},
   {k:/why.*(citi|bny|hsbc|company|not see|missing)|only \d+ (roles|jobs)|few (roles|jobs)|more (roles|jobs)/, a:"I only show roles with a verified link to the employer’s own listing, so Apply always lands on the real vacancy. The list is refreshed regularly as new verified roles appear."},
-  {k:/email|welcome|message|whatsapp/, a:"After you register, a welcome email goes to the address you registered with."},
+  {k:/email|welcome|message/, a:"After you register, a welcome email goes to the address you registered with."},
   {k:/feedback|suggest|complain|bug|problem|not working|issue/, a:"I’m sorry about that. Tap your initials badge at the top right, then Feedback, and tell us what happened — it goes straight to the team.", act:'feedback'},
   {k:/what (is|are) (you|kairo)|who are you|what can you do|help|guide/, a:"I’m Kairo, your BA job agent. I read your resume, ask a few quick questions, and rank Business Analyst roles in regulatory reporting by how well they fit — with links to the official listings and interview practice on ARS."}
 ];
@@ -1445,7 +1482,7 @@ function agentCtx() {
   return {screen:g ? (pending ? 'first page, resume teaser shown, not registered' : 'first page, not signed in') : mp ? 'matches page' : q ? `answering quick questions; current question: ${q}` : (profile.resumeText ? 'chat after resume upload' : 'first page, signed in'), signedIn:!g, hasResume:!!(profile.resumeText || pending), matches:[...matches.values()].filter(m => jobOf(m)).length, firstName:(myName || '').split(' ')[0], roles:rankedOpen().slice(0, 8).map((m, i) => `${i + 1}. ${jobOf(m).company} — ${jobOf(m).title} (${m.match}%)`)};
 }
 const ACT = {
-  upload:{label:'Upload resume', run:() => $('#file').click(), at:() => (typeof guest !== 'undefined' && guest) || !profile.resumeText ? '#heroUp' : '#attBtn'},
+  upload:{label:'Upload my resume', run:() => $('#file').click(), at:() => (typeof guest !== 'undefined' && guest) || !profile.resumeText ? '#heroUp' : '#attBtn'},
   register:{label:'Register free', run:() => openAuth('reg'), at:() => '#regTop', ok:() => guest},
   signin:{label:'Sign in', run:() => openAuth('in'), at:() => '#arsLink', ok:() => guest},
   answer_questions:{label:'Answer the questions', run:() => startGaps(), ok:() => !guest && pendingGaps().length},
@@ -1498,6 +1535,7 @@ async function askAgent(q, where) {
       out = await apiCall('agent', {op:'ask', q, ctx:agentCtx(), history:AGENT.history}, 15000);
     } catch { out = null; }
   }
+  if (out && out.reply && /only help/i.test(out.reply) && q.split(/\s+/).length <= 4) out = {reply:`I heard “${q}” — I didn’t quite catch that. Could you say it again, or tap one of the options below?`, action:'none'};
   if (!out || !out.reply) out = kb ? {reply:kb.a, action:kb.act || 'none'} : {reply:`Sure — ask me anything about Kairo or ARS. For example: “how do I upload my resume?”, “how is my match % worked out?”, “how do I contact recruiters?” or “where do I practise SQL?”.`, action:'none'};
   AGENT.history.push({role:'user', text:q}, {role:'model', text:out.reply}); AGENT.history = AGENT.history.slice(-8);
   if (/^(open|apply|save)_role$/.test(out.action || '')) { const ok2 = doRole(out.action, out.n || 1); if (!ok2) out.reply += ' (Find your matches first, then I can open a role.)'; out.action = 'none'; }
@@ -1505,16 +1543,21 @@ async function askAgent(q, where) {
   track({}, {helpAsks:1});
   if (where === 'chat') {
     busy = false; $('#hOrb').classList.remove('busy');
-    const opts = can ? [a.label, ...defaultOpts().items.filter(i => i !== a.label)].slice(0, 3) : defaultOpts().items;
+    const nk = x => String(x).toLowerCase().replace(/\b(my|your|the|a|an)\b/g, '').replace(/\s+/g, ' ').trim(), seen = new Set();
+    const opts = (can ? [a.label, ...defaultOpts().items] : defaultOpts().items).filter(i => { const k = nk(i); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3);
     if (mode === 'gaps' && gapQueue[gapIdx]) turns.push({role:'assistant', local:true, content:`${out.reply}\n\nBack to your question — ${gapQueue[gapIdx].question}`});
     else turns.push({role:'assistant', local:true, content:`${out.reply}\nOPTIONS: ${opts.join(' | ')}`});
     if (can && a.label) agentActs[a.label.toLowerCase()] = a.run;
     render(); saveChat();
+  } else if (where === 'talk') {
+    window.__talkShow(`<span class="you">You said: ${esc(q)}</span><p>${esc(out.reply)}</p>`);
+    if (can && (out.action === 'upload' || out.action === 'sign_out')) { window.__talkShow(`<span class="you">You said: ${esc(q)}</span><p>${esc(out.reply)}</p><button class="btn p" type="button" data-talkact="${esc(out.action)}" style="margin-top:10px">${esc(a.label)}</button>`, true); }   // file picker needs a real tap; logging out is confirmed
+    else if (can) { setTimeout(() => { a.run(); if (a.at) setTimeout(() => pointAt(a.at()), 250); }, 600); }   // voice = do it, don't just offer
   } else {
     const box = $('#askLog'); if (box) { const pend = box.querySelector('.aa.pending:last-of-type') || [...box.querySelectorAll('.aa.pending')].pop(); if (pend) pend.remove(); box.insertAdjacentHTML('beforeend', `<div class="aa"><span class="orb" style="--s:22px"></span><div><p>${esc(out.reply)}</p>${can ? `<button class="btn p" type="button" data-askact="${esc(out.action)}">${esc(a.label)}</button>` : ''}</div></div>`); box.scrollTop = box.scrollHeight; }
   }
   speak(out.reply);
-  if (can && a.at) setTimeout(() => pointAt(a.at()), where === 'chat' ? 300 : 0);
+  if (can && a.at && where !== 'talk') setTimeout(() => pointAt(a.at()), where === 'chat' ? 300 : 0);
 }
 const agentActs = {};
 function openAsk(listen) {
@@ -1522,22 +1565,30 @@ function openAsk(listen) {
   openSheet(`<div class="askh"><span class="orb" style="--s:40px"></span><div><h2 style="margin:0">Ask Kairo</h2><p class="sub" style="margin:2px 0 0">Anything about Kairo or ARS — in your own words.</p></div></div>
     <div class="asklog" id="askLog"></div>
     <div class="chips asksug">${sug.map(x => `<button type="button" class="opt" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <p class="askstate" id="askState" hidden><span class="rec"></span>Listening — tap the mic when you're done</p>
     <form class="askf" id="askF"><input id="askIn" placeholder="Type or tap the mic…" autocomplete="off" aria-label="Your question">${(window.SpeechRecognition || window.webkitSpeechRecognition) ? `<button type="button" class="askmic" id="askMic" aria-label="Speak your question"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` : ''}<button class="askgo" type="submit" aria-label="Ask"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`);
   const ask = t => { if (!t) return; $('#askIn').value = ''; askAgent(t, 'sheet'); };
-  $('#askF').onsubmit = e => { e.preventDefault(); ask($('#askIn').value.trim()); };
+  window.__askStop = () => { if (rec) finish(); };
+  $('#askF').onsubmit = e => { e.preventDefault(); if (rec) return finish(); ask($('#askIn').value.trim()); };
   $('#sheetBody').onclick = e => {
     const s2 = e.target.closest('[data-ask]'); if (s2) return ask(s2.dataset.ask);
     const b = e.target.closest('[data-askact]'); if (b) { const a = ACT[b.dataset.askact]; closeSheet(); if (a) { a.run(); if (a.at) setTimeout(() => pointAt(a.at()), 200); } }
   };
   const SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, fin = '', stopTimer = null, lastSpoke = 0;
+  const setState = on => { const mic = $('#askMic'); if (!mic) return; mic.classList.toggle('live', on); $('#askState').hidden = !on; $('#askIn').placeholder = on ? 'Listening…' : 'Type or tap the mic…'; };
+  const finish = () => { if (!rec) return; const r = rec; rec = null; clearInterval(stopTimer); try { r.stop(); } catch {} };
   const listenNow = () => {
     if (!SRc) { $('#askIn').focus(); return; }
+    if (rec) return finish();                       // second tap = "I'm done"
     if (tts) tts.stop().catch(() => {});
-    const rec = new SRc(); rec.lang = 'en-IN'; rec.interimResults = true; rec.continuous = false; let fin = '';
-    const mic = $('#askMic'); mic && mic.classList.add('live'); $('#askIn').placeholder = 'Listening… ask me anything';
-    rec.onresult = e => { let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript; else it += e.results[i][0].transcript; } $('#askIn').value = (fin + ' ' + it).trim(); };
-    rec.onerror = () => {}; rec.onend = () => { mic && mic.classList.remove('live'); if ($('#askIn')) { $('#askIn').placeholder = 'Type or tap the mic…'; const t = fin.trim(); if (t) ask(t); } };
-    try { rec.start(); } catch { mic && mic.classList.remove('live'); }
+    fin = ''; lastSpoke = Date.now(); $('#askIn').value = '';
+    const r = new SRc(); r.lang = 'en-IN'; r.interimResults = true; r.continuous = true; rec = r;
+    r.onresult = e => { let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += ' ' + e.results[i][0].transcript; else it += e.results[i][0].transcript; } lastSpoke = Date.now(); $('#askIn').value = (fin + ' ' + it).trim(); };
+    r.onerror = () => {};
+    r.onend = () => { if (rec === r) { try { r.start(); return; } catch {} } rec = null; clearInterval(stopTimer); setState(false); const t = ($('#askIn') && $('#askIn').value.trim()) || fin.trim(); if (t) ask(t); };
+    stopTimer = setInterval(() => { if (Date.now() - lastSpoke > 10000) finish(); }, 500);   // safety: 10 s of silence
+    try { r.start(); setState(true); } catch { rec = null; setState(false); }
   };
   if ($('#askMic')) $('#askMic').onclick = listenNow;
   if (listen && SRc) { const hi = 'Hi! Ask me anything.'; if (voiceOn && tts) tts.speak(hi, {rate:1.04}).then(listenNow, listenNow); else listenNow(); return; }
@@ -1555,6 +1606,7 @@ async function startOver() {
   closeSheet(); if (tts) tts.stop().catch(() => {}); if (dict && dict.active()) dict.stop().catch(() => {});
   let ids = [...matches.keys()];
   try { const ms = await matchCol().get(); ids = [...new Set([...ids, ...ms.docs.map(d => d.id)])]; } catch {}
+  if (!$('#mpage').hidden) closeMatchesPage(); pendingApply = null;
   turns = []; mode = 'chat'; gapQueue = []; gapIdx = 0; matches.clear();
   profile = {...profile, resumeText:'', fileName:'', scan:null, answered:{}, prefs:{...DEF}};
   await Promise.all(ids.map(id => matchCol().doc(id).delete().catch(() => {})));
@@ -1643,23 +1695,8 @@ function track(patch = {}, inc = {}) {
 }
 const STAGES = ['Visited', 'Uploaded resume', 'Resume checked', 'Gaps filled', 'Saw matches', 'Applied'];
 const tc = n => { n = String(n || '').trim(); return n && (n === n.toUpperCase() || n === n.toLowerCase()) ? n.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()) : n; };
-async function loadWelcomeList() {
-  const box = $('#waWel'); if (!box) return;
-  try {
-    const [as, ws] = await Promise.all([db.collection('attempts').get(), db.doc('kmeta/wa').get()]);
-    const done = ws.exists ? ws.data() : {};
-    const people = as.docs.map(d => ({id:d.id, ...((d.data() || {}).profile || {})})).filter(p => p.phone && p.id !== uid).sort((a, b) => (b.registeredAt || 0) - (a.registeredAt || 0));
-    const todo = people.filter(p => !done[p.id]);
-    const row = p => { const first = tc(p.name).split(' ')[0] || 'there', ph = String(p.phone).replace(/\D/g, '');
-      const msg = `Dear ${tc(p.name) || first},\n\nThank you for registering with Kairo · ARS Learning Academy! 🎉\n\nKairo finds Business Analyst roles in regulatory reporting (SQL · Teradata · Oracle) that fit your resume, and ARS helps you practise the interviews.\n\nSign in any time with your mobile number and PIN: ${location.origin}\n\nAll the best!\nKairo`;
-      return `<li class="waw"><div><b>${esc(tc(p.name) || 'New member')}</b><small>+${esc(ph)} · ${p.registeredAt ? new Date(p.registeredAt).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : ''}</small></div><a class="btn p" target="_blank" rel="noopener" data-waw="${esc(p.id)}" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">WhatsApp welcome</a></li>`; };
-    box.innerHTML = `<div class="lbl" style="margin-top:0">Welcome new members on WhatsApp${todo.length ? ` · ${todo.length} to send` : ''}</div>${todo.length ? `<ul class="ulist">${todo.slice(0, 25).map(row).join('')}</ul>` : '<p class="note">Everyone has been welcomed. New registrations appear here.</p>'}`;
-    box.onclick = async e => { const a = e.target.closest('[data-waw]'); if (!a) return; done[a.dataset.waw] = Date.now(); try { await db.doc('kmeta/wa').set(done); } catch {} setTimeout(() => { const li = a.closest('li'); if (li) li.remove(); }, 400); toast('Opened WhatsApp — tap Send there'); };
-  } catch { box.innerHTML = ''; }
-}
 async function openInsights() {
-  openSheet(`<h2>Insights</h2><p class="sub">How people use Kairo. Only you can see this.</p><div id="waWel" style="margin-bottom:18px"></div><div class="row" style="margin:0 0 16px"><button class="btn o" id="kReset">${I.redo}Reset Kairo data</button></div><div id="ins"><p class="note" style="margin-top:16px">Loading…</p></div>`);
-  loadWelcomeList();
+  openSheet(`<h2>Insights</h2><p class="sub">How people use Kairo. Only you can see this.</p><div class="row" style="margin:0 0 16px"><button class="btn o" id="kReset">${I.redo}Reset Kairo data</button></div><div id="ins"><p class="note" style="margin-top:16px">Loading…</p></div>`);
   let armed = false;
   $('#kReset').onclick = async () => {
     const b = $('#kReset');
@@ -1722,7 +1759,13 @@ function matchSpoken(text, items, multi) {
   const df = {}; for (const it of items) for (const x of words(it)) df[x] = (df[x] || 0) + 1;
   const has = x => x.length < 3 ? tn.includes(' ' + x + ' ') : tn.includes(x);
   const scored = items.map(it => { const w = words(it), wt = x => 1 / (df[x] || 1); const tot = w.reduce((a, x) => a + wt(x), 0), hit = w.filter(has).reduce((a, x) => a + wt(x), 0); return {it, s:tot ? hit / tot : 0}; });
-  if (multi) { const pick = scored.filter(x => x.s >= .6 && !/^skip$/i.test(x.it)).map(x => x.it); return pick.length ? pick.join(', ') : null; }
+  // whole-phrase matches win, and an option that is only part of a longer spoken option is dropped
+  // ("senior business analyst" ≠ "Business Analyst" + "Senior Analyst")
+  const ph = it => norm(it), exact = scored.filter(x => ph(x.it) && tn.includes(' ' + ph(x.it) + ' '));
+  const maximal = exact.filter(x => !exact.some(y => y !== x && ph(y.it).length > ph(x.it).length && (' ' + ph(y.it) + ' ').includes(' ' + ph(x.it) + ' ')));
+  const covered = x => maximal.some(y => words(x.it).every(w => ph(y.it).split(' ').includes(w)));
+  if (multi) { const pick = [...maximal, ...scored.filter(x => x.s >= .6 && !maximal.includes(x) && !covered(x))].filter(x => !/^skip$/i.test(x.it)).map(x => x.it); return pick.length ? [...new Set(pick)].join(', ') : null; }
+  if (maximal.length) return maximal.sort((a, b) => ph(b.it).length - ph(a.it).length)[0].it;
   const best = scored.sort((a, b) => b.s - a.s)[0]; return best && best.s >= .6 ? best.it : null;
 }
 function voiceIntent(t) {
@@ -1812,8 +1855,41 @@ $('#ttsBtn').onclick = () => setVoice(!voiceOn);
 $('#mpBack').onclick = () => closeMatchesPage();
 $('#navHome').onclick = $('#mpHome').onclick = () => { closeMatchesPage(); askStartOver(true); };
 $('#navOut').onclick = $('#mpOut').onclick = () => signOut();
-$('#askFab').onclick = () => openAsk(true);
 document.addEventListener('click', e => { if (e.target.closest('[data-askbot]')) openAsk(true); });
+(() => {                                           // always-visible "Tap to talk": tap to start, tap again when done
+  const SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const wrap = $('#talk'), bub = $('#talkBub');
+  let rec = null, fin = '', timer = null, last = 0, hideT = null;
+  const show = (html, sticky) => { bub.innerHTML = `<button type="button" class="x" aria-label="Close">×</button>${html}`; bub.hidden = false; clearTimeout(hideT); if (!sticky) hideT = setTimeout(() => { bub.hidden = true; }, 12000); };
+  bub.onclick = e => { if (e.target.closest('.x')) bub.hidden = true; const b = e.target.closest('[data-talkact]'); if (b) { bub.hidden = true; const a = ACT[b.dataset.talkact]; if (a) a.run(); } };
+  window.__talkShow = show;
+  const ui = on => { wrap.classList.toggle('live', on); $('#talkT').textContent = on ? 'Listening… tap when done' : 'Tap to talk'; $('#talkS').textContent = on ? 'I’ll act as soon as you tap' : 'Ask or tell Kairo anything'; $('#talkBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  const finish = () => { if (!rec) return; const r = rec; rec = null; clearInterval(timer); try { r.stop(); } catch {} };
+  window.__talkStop = finish;
+  const start = () => {
+    if (!SRc) { openAsk(false); return; }
+    if (rec) return finish();                       // second tap = "I'm done"
+    if (tts) tts.stop().catch(() => {});
+    fin = ''; last = Date.now(); let heardNow = '', blocked = false;
+    show('<p><i>Listening… speak now, then tap the robot.</i></p>', true);
+    const r = new SRc(); r.lang = 'en-IN'; r.interimResults = true; r.continuous = true; rec = r;
+    r.onresult = e => { let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += ' ' + e.results[i][0].transcript; else it += e.results[i][0].transcript; } heardNow = (fin + ' ' + it).trim(); last = Date.now(); show(`<span class="you">I’m hearing…</span><p>${esc(heardNow)}</p>`, true); };
+    r.onerror = e => { if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { blocked = true; rec = null; } };
+    r.onend = () => {
+      if (rec === r) { try { r.start(); return; } catch {} }
+      rec = null; clearInterval(timer); ui(false);
+      if (blocked) return show('<p>Your microphone is blocked for this site. Allow it from the 🔒 icon in the address bar — or tap the keyboard to type.</p>');
+      const t = (heardNow || fin).trim();
+      if (!t) return show('<p>I didn’t hear anything. Tap the robot and try again.</p>');
+      show(`<span class="you">You said</span><p><b>${esc(t)}</b></p><p class="thinking"><i></i><i></i><i></i></p>`, true);
+      askAgent(t, 'talk');
+    };
+    timer = setInterval(() => { if (Date.now() - last > 10000) finish(); }, 500);   // safety: 10 s of silence
+    try { r.start(); ui(true); } catch { rec = null; ui(false); show('<p>Couldn’t start the microphone. Tap the keyboard to type instead.</p>'); }
+  };
+  $('#talkBtn').onclick = start;
+  $('#talkKb').onclick = () => { finish(); bub.hidden = true; openAsk(false); };
+})();
 document.addEventListener('click', e => { const d = document.querySelector('.dl[open]'); if (d && (!d.contains(e.target) || e.target.closest('.dlm button'))) d.open = false; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !$('#mpage').hidden && !$('#sheet').classList.contains('on')) closeMatchesPage(); });
 $('#homeBtn').onclick = askStartOver;
@@ -1857,12 +1933,12 @@ function initVoice() {
     dict.onState(({state}) => {
       const live = state === 'listening' || state === 'starting';
       $('#micBtn').classList.toggle('live', live); $('#hOrb').classList.toggle('listen', live);
-      if (live) { $('#mid').textContent = 'Listening…'; clearInterval(silenceT); silenceT = setInterval(() => { if (heard.trim() && Date.now() - lastHeard > 1400) dict.stop().catch(() => {}); }, 300); }
+      if (live) { $('#mid').textContent = 'Listening — tap the mic when you\'re done'; clearInterval(silenceT); silenceT = setInterval(() => { if (heard.trim() && Date.now() - lastHeard > 10000) dict.stop().catch(() => {}); }, 300); }
       if (state === 'idle') { clearInterval(silenceT); clearTimeout(quietT); const t = heard.trim(); heard = ''; const was = autoSend; autoSend = false;
         if (was && t) { quietTries = 0; heardAnswer(t); }
         else if (was && handsFree && voiceOn && quietTries < 1 && (curOpts.items || []).length) { quietTries++; listenNext = true; tts.speak('Take your time. Just say your answer, or tap one.', {rate:1.04}).catch(() => {}); }
         if (!busy) renderOpts(); }
-      if (live) { clearTimeout(quietT); quietT = setTimeout(() => { if (!heard.trim() && dict.active()) dict.stop().catch(() => {}); }, 9000); }
+      if (live) { clearTimeout(quietT); quietT = setTimeout(() => { if (!heard.trim() && dict.active()) dict.stop().catch(() => {}); }, 12000); }
     });
     dict.onPartial(({text}) => { if (text) { lastHeard = Date.now(); $('#mid').textContent = '“' + (heard + ' ' + text).trim().slice(-70) + '”'; } });
     dict.onFinal(({text}) => { heard += text; lastHeard = Date.now(); $('#mid').textContent = '“' + heard.trim().slice(-70) + '”'; });
