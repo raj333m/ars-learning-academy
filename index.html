@@ -249,6 +249,8 @@ body.chat-on:not(.mp-open) .askfab{display:none}
 .bot .eyes{transform-origin:32px 30px;animation:blink 4s infinite}.bot .ant{animation:ant 1.2s ease-in-out infinite alternate}
 .askinline:hover .bot{animation-duration:1.2s}
 @media(prefers-reduced-motion:reduce){.bot,.bot .eyes,.bot .ant{animation:none}}
+/* WhatsApp welcome list */
+.waw{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0}.waw small{display:block;color:var(--mute);font-size:12px}.waw .btn{min-height:38px;padding:8px 14px;background:#1f9d55;border-color:#1f9d55;white-space:nowrap}
 /* second-page navigation */
 .navbar{display:flex;align-items:center;gap:8px;padding:2px 0 8px}
 .navb{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;font:inherit;font-size:13px;font-weight:800;color:var(--mute);cursor:pointer}.navb .ic{width:16px;height:16px}.navb:hover{color:var(--acc)}
@@ -1617,8 +1619,24 @@ function track(patch = {}, inc = {}) {
   clearTimeout(track.t); track.t = setTimeout(() => save(usageRef(), usage), 900);
 }
 const STAGES = ['Visited', 'Uploaded resume', 'Resume checked', 'Gaps filled', 'Saw matches', 'Applied'];
+const tc = n => { n = String(n || '').trim(); return n && (n === n.toUpperCase() || n === n.toLowerCase()) ? n.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()) : n; };
+async function loadWelcomeList() {
+  const box = $('#waWel'); if (!box) return;
+  try {
+    const [as, ws] = await Promise.all([db.collection('attempts').get(), db.doc('kmeta/wa').get()]);
+    const done = ws.exists ? ws.data() : {};
+    const people = as.docs.map(d => ({id:d.id, ...((d.data() || {}).profile || {})})).filter(p => p.phone && p.id !== uid).sort((a, b) => (b.registeredAt || 0) - (a.registeredAt || 0));
+    const todo = people.filter(p => !done[p.id]);
+    const row = p => { const first = tc(p.name).split(' ')[0] || 'there', ph = String(p.phone).replace(/\D/g, '');
+      const msg = `Dear ${tc(p.name) || first},\n\nThank you for registering with Kairo · ARS Learning Academy! 🎉\n\nKairo finds Business Analyst roles in regulatory reporting (SQL · Teradata · Oracle) that fit your resume, and ARS helps you practise the interviews.\n\nSign in any time with your mobile number and PIN: ${location.origin}\n\nAll the best!\nKairo`;
+      return `<li class="waw"><div><b>${esc(tc(p.name) || 'New member')}</b><small>+${esc(ph)} · ${p.registeredAt ? new Date(p.registeredAt).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : ''}</small></div><a class="btn p" target="_blank" rel="noopener" data-waw="${esc(p.id)}" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">WhatsApp welcome</a></li>`; };
+    box.innerHTML = `<div class="lbl" style="margin-top:0">Welcome new members on WhatsApp${todo.length ? ` · ${todo.length} to send` : ''}</div>${todo.length ? `<ul class="ulist">${todo.slice(0, 25).map(row).join('')}</ul>` : '<p class="note">Everyone has been welcomed. New registrations appear here.</p>'}`;
+    box.onclick = async e => { const a = e.target.closest('[data-waw]'); if (!a) return; done[a.dataset.waw] = Date.now(); try { await db.doc('kmeta/wa').set(done); } catch {} setTimeout(() => { const li = a.closest('li'); if (li) li.remove(); }, 400); toast('Opened WhatsApp — tap Send there'); };
+  } catch { box.innerHTML = ''; }
+}
 async function openInsights() {
-  openSheet(`<h2>Insights</h2><p class="sub">How people use Kairo. Only you can see this.</p><div class="row" style="margin:-6px 0 16px"><button class="btn o" id="kReset">${I.redo}Reset Kairo data</button></div><div id="ins"><p class="note" style="margin-top:16px">Loading…</p></div>`);
+  openSheet(`<h2>Insights</h2><p class="sub">How people use Kairo. Only you can see this.</p><div id="waWel" style="margin-bottom:18px"></div><div class="row" style="margin:0 0 16px"><button class="btn o" id="kReset">${I.redo}Reset Kairo data</button></div><div id="ins"><p class="note" style="margin-top:16px">Loading…</p></div>`);
+  loadWelcomeList();
   let armed = false;
   $('#kReset').onclick = async () => {
     const b = $('#kReset');
@@ -1854,7 +1872,7 @@ render();
     initVoice(); await loadFeed(); enterGuest(); render(); return;
   }
   uid = await user.id(); if (!uid) return gate();
-  try { const me = await user.me(); if (me) { myName = me.name || ''; myEmail = me.email || ''; } } catch {}
+  try { const me = await user.me(); if (me) { myName = tc(me.name || ''); myEmail = me.email || ''; } } catch {}
   isOwner = !!(await user.isOwner().catch(() => false));
   if (myName) $('#hiName').textContent = `Hi ${myName.split(' ')[0]},`;
   { const ini = (myName || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase(); if (ini) { const mb = $('#menuBtn'); mb.textContent = ini; mb.classList.add('me'); mb.title = 'Account · Start over · Sign out'; } }

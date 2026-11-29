@@ -101,17 +101,19 @@ async function gemini(q, ctx, history) {
   throw new Error(last || 'ai_failed');
 }
 
-async function welcome(s) {
+const tcase = n => { n = String(n || '').trim(); return n && (n === n.toUpperCase() || n === n.toLowerCase()) ? n.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()) : n; };
+async function welcome(s, request) {
   if (!s || !s.reg) return fail(401, 'no_session');
   if (!MAIL_USER || !MAIL_PASS) return json({ ok: false, reason: 'mail_off' });
   const flag = 'sys/welcome/' + s.uid;
   if (await getDoc(flag)) return json({ ok: true, already: true });
   const a = await getDoc('attempts/' + s.uid); const p = (a && a.profile) || {};
   if (!p.email) return json({ ok: false, reason: 'no_email' });
-  const first = String(p.name || '').split(/\s+/)[0] || 'there';
-  const site = 'https://ars-learning-academy.vercel.app';
-  const text = `Dear ${p.name || first},\n\nThank you for registering with Kairo and ARS Learning Academy. Your account is ready.\n\n- Kairo matches you to Business Analyst roles in regulatory reporting (SQL, Teradata, Oracle) and links each one to the employer's official listing.\n- ARS lets you practise interviews with AI interviewers, run SQL in the SQL Lab and take the 60-minute exam.\n\nSign in any time with your mobile number and PIN: ${site}\n\nAll the best,\nKairo · ARS Learning Academy`;
-  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1f1a2e"><div style="background:linear-gradient(135deg,#ff8a3d,#e4570e);padding:24px;border-radius:16px 16px 0 0;color:#fff"><h1 style="margin:0;font-size:24px">Welcome to Kairo, ${first}!</h1><p style="margin:6px 0 0;opacity:.9">Your BA job agent · ARS Learning Academy</p></div><div style="border:1px solid #f0e2d6;border-top:0;padding:24px;border-radius:0 0 16px 16px"><p>Dear ${p.name || first},</p><p>Thank you for registering. Your account is ready.</p><ul><li><b>Kairo</b> matches you to Business Analyst roles in regulatory reporting (SQL, Teradata, Oracle) and links each to the employer's official listing.</li><li><b>ARS</b> lets you practise with AI interviewers, run SQL in the SQL Lab and take the 60-minute exam.</li></ul><p><a href="${site}" style="display:inline-block;background:#e4570e;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Open Kairo</a></p><p style="color:#777;font-size:12px">Sign in with your mobile number and PIN. You received this because you registered on ARS Learning Academy.</p></div></div>`;
+  const name = tcase(p.name), first = name.split(/\s+/)[0] || 'there';
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host'), proto = request.headers.get('x-forwarded-proto') || 'https';
+  const site = host && /^[a-z0-9.-]+(:\d+)?$/i.test(host) ? `${proto}://${host}` : 'https://ars-learning-academy.vercel.app';
+  const text = `Dear ${name || first},\n\nThank you for registering with Kairo and ARS Learning Academy. Your account is ready.\n\n- Kairo matches you to Business Analyst roles in regulatory reporting (SQL, Teradata, Oracle) and links each one to the employer's official listing.\n- ARS lets you practise interviews with AI interviewers, run SQL in the SQL Lab and take the 60-minute exam.\n\nSign in any time with your mobile number and PIN: ${site}\n\nAll the best,\nKairo · ARS Learning Academy`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1f1a2e"><div style="background:linear-gradient(135deg,#ff8a3d,#e4570e);padding:24px;border-radius:16px 16px 0 0;color:#fff"><h1 style="margin:0;font-size:24px">Welcome to Kairo, ${first}!</h1><p style="margin:6px 0 0;opacity:.9">Your BA job agent · ARS Learning Academy</p></div><div style="border:1px solid #f0e2d6;border-top:0;padding:24px;border-radius:0 0 16px 16px"><p>Dear ${name || first},</p><p>Thank you for registering. Your account is ready.</p><ul><li><b>Kairo</b> matches you to Business Analyst roles in regulatory reporting (SQL, Teradata, Oracle) and links each to the employer's official listing.</li><li><b>ARS</b> lets you practise with AI interviewers, run SQL in the SQL Lab and take the 60-minute exam.</li></ul><p><a href="${site}" style="display:inline-block;background:#e4570e;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Open Kairo</a></p><p style="color:#777;font-size:12px">Sign in with your mobile number and PIN. You received this because you registered on ARS Learning Academy.</p></div></div>`;
   if (process.env.MOCK_MAIL) { await setDoc(flag, { at: Date.now(), mock: true }); return json({ ok: true, mock: true, to: p.email }); }
   const nodemailer = (await import('nodemailer')).default;
   const tx = nodemailer.createTransport({ service: 'gmail', auth: { user: MAIL_USER, pass: MAIL_PASS } });
@@ -125,7 +127,7 @@ export async function GET() { return json({ ai: !!KEY, mail: !!(MAIL_USER && MAI
 export async function POST(request) {
   const s = session(request); if (!s) return fail(401, 'no_session');
   let b = {}; try { b = await request.json(); } catch {}
-  if (b.op === 'welcome') return welcome(s);
+  if (b.op === 'welcome') return welcome(s, request);
   if (b.op !== 'ask') return fail(400, 'bad_request');
   const q = String(b.q || '').trim(); if (!q) return fail(400, 'bad_q');
   if (!KEY) return fail(503, 'not_configured');
