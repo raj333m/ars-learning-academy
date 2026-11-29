@@ -1888,7 +1888,7 @@ function openFeedback() {
       const ref = db.doc('feedback/' + uid), g = await ref.get(), items = ((g.exists && g.data()) || {}).items || [];
       await ref.set({items:[...items, item].slice(-20)});
       track(item.rating ? {rating:item.rating} : {}, {feedbacks:1}); myFeedback = [...myFeedback, item].slice(-40);
-      apiCall('agent', {op:'sync', trigger:'Feedback'}).catch(() => {});
+      sheetSync('Feedback');
       thanks();
     } catch { btn.disabled = false; btn.textContent = 'Send feedback'; const e = $('#fbErr'); e.hidden = false; e.textContent = "We couldn't send that just now. Check your connection and try again."; }
   }
@@ -1929,7 +1929,7 @@ function track(patch = {}, inc = {}) {
   usage.lastSeen = Date.now();
   clearTimeout(track.t); track.t = setTimeout(() => save(usageRef(), usage), 900);
 }
-function sheetSync(trigger) { if (typeof guest !== 'undefined' && guest) return; apiCall('agent', {op:'sync', trigger:trigger || 'Activity'}).catch(() => {}); }
+function sheetSync(trigger, retry) { if (typeof guest !== 'undefined' && guest) return; apiCall('agent', {op:'sync', trigger:trigger || 'Activity'}).then(r => { if (r && r.skipped && !retry) { clearTimeout(sheetSync.t); sheetSync.t = setTimeout(() => sheetSync(trigger, true), 22000); } }).catch(() => {}); }
 const STAGES = ['Visited', 'Uploaded resume', 'Resume checked', 'Gaps filled', 'Saw matches', 'Applied'];
 const tc = n => { n = String(n || '').trim(); return n && (n === n.toUpperCase() || n === n.toLowerCase()) ? n.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()) : n; };
 async function openInsights() {
