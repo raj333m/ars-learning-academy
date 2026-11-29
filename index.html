@@ -609,7 +609,7 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
     <button class="up" id="heroUp"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload resume</button>
     <button type="button" class="nores" id="noRes">No resume yet? <b>Build one with AI ›</b></button>
     <div class="live" id="live" aria-hidden="true"></div>
-    <div class="vals"><div class="v1"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i>Find roles<small>80%+ fit</small></div><a class="v2" href="/ars" id="valPrac"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg></i>Practise<small>AI interviews</small></a><a class="v3" href="/ars#exam" id="valCert"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></i>Get certified<small>60-min exam</small></a></div>
+    <div class="vals"><div class="v1"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i>Find roles<small>80%+ fit</small></div><a class="v2" href="/ars" id="valPrac"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg></i>Practise<small>AI interviews</small></a><a class="v3" href="/ars" id="valCert"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></i>Get certified<small>60-min exam</small></a></div>
     <p class="mcap">Roles I search · cities I cover</p><div class="marq" id="marq" aria-hidden="true"></div>
     <div class="dropzone" id="dropzone" aria-hidden="true"><span>Drop it anywhere</span></div>
   </section>
@@ -835,7 +835,7 @@ function arsTopic(j) {
   if (/business analyst|\bba\b/.test(t)) return ['', 'BA'];
   return null;
 }
-const arsLink = j => { const a = arsTopic(j); return a ? {url:ARS + '#practice' + (a[0] ? '-' + a[0] : ''), label:a[1]} : null; };
+const arsLink = j => { const a = arsTopic(j); return a ? {url:ARS, label:a[1]} : null; };
 function readiness() {
   const c = (ars && ars.cats) || {}, ex = (ars && ars.exams) || {}, p = (ars && ars.profile) || {};
   const avg = k => c[k] && c[k].n ? Math.round(c[k].sum / c[k].n * 10) / 10 : null;
@@ -901,7 +901,7 @@ function deckHtml(ids) {
   if (!arr.length) return '';
   const best = Math.max(...arr.map(m => m.match)), strong = arr.filter(m => !m.nearMiss).length;
   const rd = readyFor(''), weak = (() => { const r = readiness(); return r.sql == null && r.reg == null ? 'practice' : (r.sql ?? 0) <= (r.reg ?? 0) ? 'practice-sql' : 'practice-credit-risk'; })();
-  return `<div class="pulse"><div><b>${jobs.size || arr.length}</b><small>BA roles checked</small></div><div><b>${strong}</b><small>fit ${esc(profile.prefs.threshold || 80)}%+</small></div><div class="hi"><b>${best}%</b><small>best fit</small></div><a class="rd" href="/ars#${weak}" data-a="practise"><b>${rd == null ? '—' : rd + '<small>/10</small>'}</b><small>interview ready ↗</small></a></div><div class="deck">${arr.map(cardHtml).join('')}</div>`;
+  return `<div class="pulse"><div><b>${jobs.size || arr.length}</b><small>BA roles checked</small></div><div><b>${strong}</b><small>fit ${esc(profile.prefs.threshold || 80)}%+</small></div><div class="hi"><b>${best}%</b><small>best fit</small></div><a class="rd" href="/ars" data-a="practise"><b>${rd == null ? '—' : rd + '<small>/10</small>'}</b><small>interview ready ↗</small></a></div><div class="deck">${arr.map(cardHtml).join('')}</div>`;
 }
 const linksHtml = t => `<div class="card lc"><div class="lbl" style="margin-top:0">Live searches for you</div>${(t.links || []).map(l => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)} <span>${esc(l.site)} ↗</span></a>`).join('')}</div>`;
 function turnHtml(t, i, lastAi) {
@@ -1117,7 +1117,7 @@ async function send(text) {
   if (/^open my matches|^my matches$|^show my \d+ matches$/.test(x) && [...matches.values()].some(m => jobOf(m))) return openMatchesPage();
   if (/submit|(view|find|show|search|new|see).*(match|job|role)|search now/.test(x)) return findMatches(text);
   if (/change|refine|edit|update my (answers|preferences)/.test(x)) { turns.push({role:'user', content:text}); if (answeredFields().length) return askWhichChange(); return startGaps(); }
-  if (/practi[cs]e/.test(x)) { const r = readiness(); location.href = r.sql == null && r.reg == null ? '/ars#practice' : (r.sql ?? 0) <= (r.reg ?? 0) ? '/ars#practice-sql' : '/ars#practice-credit-risk'; return; }
+  if (/practi[cs]e/.test(x)) { const r = readiness(); location.href = r.sql == null && r.reg == null ? '/ars' : (r.sql ?? 0) <= (r.reg ?? 0) ? '/ars' : '/ars'; return; }
   if (/prep|top one|details/.test(x)) { const top = [...matches.values()].filter(m => jobOf(m) && m.status !== 'Not interested').sort((a, b) => b.match - a.match)[0]; if (top) return openPrep(top); }
   if (/excel|pdf|export/.test(x)) return $('#menuBtn').click();
   if (/feedback|rate/.test(x)) return openFeedback();
@@ -1126,6 +1126,14 @@ async function send(text) {
 
 /* ---------- matching (free, in the browser) ---------- */
 let feedInfo = {}, COMP = {}, compInfo = {};
+// greet on every arrival — but not when hopping back from ARS, and not twice within two minutes (reloads)
+const partOfDay = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
+function arrivedFresh() {
+  let fromArs = false; try { const r = document.referrer ? new URL(document.referrer) : null; fromArs = !!r && r.origin === location.origin && /^\/ars/.test(r.pathname); } catch {}
+  let last = 0; try { last = Number(localStorage.getItem('kairoHiAt')) || 0; } catch {}
+  return !fromArs && Date.now() - last > 120000;
+}
+const markGreeted = () => { try { localStorage.setItem('kairoHiAt', String(Date.now())); } catch {} };
 // "N roles live" appears only once there's a resume to match against — it's the nudge to register / open matches
 function setLiveN() {
   const el = $('#liveN'); if (!el) return;
@@ -1280,7 +1288,7 @@ function openMatchesPage(push = true) {
       <div class="t1"><i>${I.list}</i><b>${open.length}</b><small>roles to explore</small></div>
       <div class="t2"><i>${I.check}</i><b>${fit}</b><small>fit ${thr}%+</small></div>
       <div class="t3"><span class="ring g" style="--p:${clamp(best)}"><b>${best}<small>%</small></b></span><small>best fit</small></div>
-      <a class="t4" href="${(() => { const r = readiness(); return r.sql == null && r.reg == null ? '/ars#practice' : (r.sql ?? 0) <= (r.reg ?? 0) ? '/ars#practice-sql' : '/ars#practice-credit-risk'; })()}" data-a="practise"><i>${I.mic}</i>${rd == null ? '<b class="go">Get ready</b><small>Practise interviews on ARS ↗</small>' : `<b>${rd}<small>/10</small></b><small>interview ready · practise ↗</small>`}</a>
+      <a class="t4" href="${(() => { const r = readiness(); return r.sql == null && r.reg == null ? '/ars' : (r.sql ?? 0) <= (r.reg ?? 0) ? '/ars' : '/ars'; })()}" data-a="practise"><i>${I.mic}</i>${rd == null ? '<b class="go">Get ready</b><small>Practise interviews on ARS ↗</small>' : `<b>${rd}<small>/10</small></b><small>interview ready · practise ↗</small>`}</a>
     </div>
     <div class="mpf">${chip('all', 'All', open.length)}${chip('fit', `${thr}%+`, fit)}${chip('saved', 'Saved', all.filter(m => m.status === 'Saved').length)}${chip('applied', 'Applied', applied)}${all.some(m => m.status === 'Not interested') ? chip('hidden', 'Hidden') : ''}</div>
     <div class="mplist">${body || `<p class="note" style="text-align:center;padding:30px 0">${mpFilter === 'applied' ? 'Roles you apply for move here.' : mpFilter === 'saved' ? 'Tap the heart on a role to save it.' : 'Nothing here yet.'}</p>`}</div>
@@ -1648,7 +1656,7 @@ const ACT = {
   show_matches:{label:'Open my matches', run:() => [...matches.values()].some(m => jobOf(m)) ? openMatchesPage() : send('Submit & see my matches'), ok:() => !guest && profile.resumeText},
   change_answers:{label:'Change an answer', run:() => askWhichChange(), ok:() => !guest && profile.resumeText},
   start_over:{label:'Back to home', run:() => askStartOver(true), at:() => '#navHome', ok:() => !guest},
-  practise:{label:'Open ARS practice', run:() => { location.href = guest ? '/ars' : '/ars#practice'; }, at:() => '#arsLink', ok:() => !guest},
+  practise:{label:'Open ARS practice', run:() => { location.href = guest ? '/ars' : '/ars'; }, at:() => '#arsLink', ok:() => !guest},
   download:{label:'Download', run:() => { openMatchesPage(); setTimeout(() => { const d = document.querySelector('.dl'); if (d) d.open = true; }, 250); }, ok:() => !guest && [...matches.values()].some(m => jobOf(m))},
   voice_on:{label:'Turn voice on', run:() => setVoice(true), at:() => '#ttsBtn'},
   voice_off:{label:'Turn voice off', run:() => setVoice(false), at:() => '#ttsBtn'},
@@ -1928,7 +1936,7 @@ function openFeedback() {
     $('#fbProg').hidden = true; $('#fbFoot').hidden = true; $('#fbStep').textContent = '';
     const conf = Array.from({length:26}, () => `<i style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * .4).toFixed(2)}s;background:hsl(${Math.round(Math.random() * 360)} 85% 60%)"></i>`).join('');
     stage.innerHTML = `<div class="fbconf" aria-hidden="true">${conf}</div><div class="fbintro"><div class="fbhero ok"><span>✓</span></div><h2>Thank you${first ? ', ' + esc(first) : ''}!</h2><p class="sub">Your feedback goes straight to the person who builds Kairo. Every message is read.</p>
-      <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn p" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin)}">Share Kairo on LinkedIn</a><a class="btn o" href="/ars#practice">Practise interviews on ARS</a></div>
+      <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn p" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin)}">Share Kairo on LinkedIn</a><a class="btn o" href="/ars">Practise interviews on ARS</a></div>
       <button type="button" class="fbnav" id="fbClose" style="margin-top:14px">Close</button></div>`;
     $('#fbClose').onclick = closeSheet; speak(`Thank you${first ? ', ' + first : ''}! Every message is read.`);
   }
@@ -2013,6 +2021,7 @@ $('#kbBtn').onclick = openTyper;
 $('#typer').onsubmit = e => { e.preventDefault(); const t = $('#box').value.trim(); closeTyper(); if (!t) return; if (mode === 'gaps' && isQuestion(t)) return askAgent(t, 'chat'); answer(t); };
 $('#box').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#typer').requestSubmit(); } if (e.key === 'Escape') closeTyper(); };
 let quietT = null, heard = '', autoSend = false, lastHeard = 0, silenceT = null, handsFree = true, listenNext = false, quietTries = 0;
+function chatOnScreen() { const c = document.body.classList; return c.contains('chat-on') && !c.contains('mp-open') && !c.contains('sheet-on') && !$('#dock').hidden; }
 function startMic() {
   if (!dict) return openTyper();
   if (dict.active()) { dict.stop().catch(() => {}); return; }
@@ -2110,7 +2119,7 @@ function askForFile() {
 let lastSpoken = '';
 function speak(t) {
   if (!voiceOn || !tts || !t) return;
-  lastSpoken = t; listenNext = !!(curOpts.items && curOpts.items.length) || mode === 'gaps';
+  lastSpoken = t; listenNext = chatOnScreen() && (!!(curOpts.items && curOpts.items.length) || mode === 'gaps');
   tts.speak(String(t).replace(/https:\/\/\S+/g, '').slice(0, 1900), {voice:'airy', language:'en-IN', rate:1.04}).catch(e => { if (e && e.code === 'not_granted') { setVoice(false); $('#ttsBtn').hidden = true; } });
 }
 function setVoice(on) {
@@ -2139,25 +2148,38 @@ addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('
   const finish = () => { if (!rec) return; const r = rec; rec = null; clearInterval(timer); try { r.stop(); } catch {} };
   window.__talkStop = finish;
   const start = () => {
-    if (!SRc) { openAsk(false); return; }
+    if (!SRc) { show('<p>Voice input isn’t supported in this browser — Chrome, Edge or Safari work best. Tap the keyboard to type instead.</p>'); return; }
     if (rec) return finish();                       // second tap = "I'm done"
     if (tts) tts.stop().catch(() => {});
-    fin = ''; last = Date.now(); let heardNow = '', blocked = false;
+    if (dict && dict.active && dict.active()) dict.stop().catch(() => {});   // only one microphone listener at a time
+    fin = ''; last = Date.now(); let heardNow = '', err = '', started = false, quick = 0, lastStart = 0;
     show('<p><i>Listening… speak now, then tap the drone when you’re done.</i></p>', true);
     const r = new SRc(); r.lang = 'en-IN'; r.interimResults = true; r.continuous = true; rec = r;
-    r.onresult = e => { let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += ' ' + e.results[i][0].transcript; else it += e.results[i][0].transcript; } heardNow = (fin + ' ' + it).trim(); last = Date.now(); show(`<span class="you">I’m hearing…</span><p>${esc(heardNow)}</p>`, true); };
-    r.onerror = e => { if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { blocked = true; rec = null; } };
+    r.onstart = () => { started = true; };
+    r.onresult = e => { let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += ' ' + e.results[i][0].transcript; else it += e.results[i][0].transcript; } heardNow = (fin + ' ' + it).trim(); last = Date.now(); quick = 0; show(`<span class="you">I’m hearing…</span><p>${esc(heardNow)}</p>`, true); };
+    r.onerror = e => { const c = e && e.error; if (c === 'no-speech' || c === 'aborted') return; err = c || 'unknown'; rec = null; };
+    const go = () => { lastStart = Date.now(); r.start(); };
     r.onend = () => {
-      if (rec === r) { try { r.start(); return; } catch {} }
-      rec = null; clearInterval(timer); ui(false);
-      if (blocked) return show('<p>Your microphone is blocked for this site. Allow it from the 🔒 icon in the address bar — or tap the keyboard to type.</p>');
+      if (rec === r) {                               // Chrome ends sessions on its own — keep listening until the user taps
+        quick = Date.now() - lastStart < 400 ? quick + 1 : 0;
+        if (quick < 4) { setTimeout(() => { if (rec === r) { try { go(); } catch { rec = null; r.onend(); } } }, quick ? 250 : 0); return; }
+        err = err || 'restart'; rec = null;
+      }
+      clearInterval(timer); ui(false);
       const t = (heardNow || fin).trim();
-      if (!t) return show('<p>I didn’t hear anything. Tap the drone and try again.</p>');
+      if (!t && err) {
+        const why = {'not-allowed':'Your microphone is blocked for this site. Click the 🔒 icon next to the address, set Microphone to Allow, then tap the drone again.','service-not-allowed':'Your microphone is blocked for this site. Click the 🔒 icon next to the address, set Microphone to Allow, then tap the drone again.','audio-capture':'I can’t find a microphone. Check one is connected and not used by another app, then tap the drone again.','network':'Voice recognition needs an internet connection and isn’t available in this browser (it works in Chrome and Edge). Tap the keyboard to type.'}[err];
+        return show(`<p>${why || 'The microphone didn’t start. Tap the drone to try again, or tap the keyboard to type.'}</p>`);
+      }
+      if (!t) return show('<p>I didn’t hear anything. Tap the drone and speak a little closer to the mic.</p>');
       show(`<span class="you">You said</span><p><b>${esc(t)}</b></p><p class="thinking" data-words="Thinking|Understanding what you said|Getting it done"></p>`, true);
       askAgent(t, 'talk');
     };
-    timer = setInterval(() => { if (Date.now() - last > 10000) finish(); }, 500);   // safety: 10 s of silence
-    try { r.start(); ui(true); } catch { rec = null; ui(false); show('<p>Couldn’t start the microphone. Tap the keyboard to type instead.</p>'); }
+    timer = setInterval(() => {
+      if (!started && Date.now() - lastStart > 4000 && rec === r) { err = err || 'start'; finish(); return; }
+      if (Date.now() - last > 15000) finish();         // safety: 15 s of silence
+    }, 500);
+    try { go(); ui(true); } catch { rec = null; ui(false); show('<p>Couldn’t start the microphone. Tap the drone again, or the keyboard to type.</p>'); }
   };
   $('#talkBtn').onclick = start; $('#talkT').onclick = start;
   $('#talkKb').onclick = () => { finish(); bub.hidden = true; openAsk(false); };
@@ -2190,10 +2212,8 @@ addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  let greeted0 = false; try { greeted0 = !!sessionStorage.getItem('kairoDroneHi'); } catch {}
   // greeting: shown above the drone and spoken by Kairo's voice (Indian-English female, as elsewhere in the app).
   // Browsers only allow speech after the visitor's first tap/key, so if it's blocked we say it on their first interaction.
-  const partOfDay = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
   function sayHi(text) {
     if (!voiceOn || !tts) return;
     let ok = false; const t0 = Date.now();
@@ -2201,9 +2221,16 @@ addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('
     const off = () => { removeEventListener('pointerdown', later, true); removeEventListener('keydown', later, true); };
     tts.speak(text, {rate:1.02}).then(() => { ok = true; }).catch(() => { if (!ok && Date.now() - t0 < 1500) { addEventListener('pointerdown', later, true); addEventListener('keydown', later, true); setTimeout(off, 60000); } });
   }
-  if (!greeted0) setTimeout(() => { if (hiddenNow() || rec) return; try { sessionStorage.setItem('kairoDroneHi', '1'); } catch {} const nm = (myName || '').split(' ')[0];
-    show(`<p><b>${partOfDay()}${nm ? ', ' + esc(nm) : ''}! 👋</b> Thanks for visiting Kairo. How are you doing today, and how can I help you?</p><p style="margin-top:6px;font-size:13px;color:var(--mute)">Tap me and talk — tap again when you’re done.</p>`); clearTimeout(hideT); hideT = setTimeout(() => { bub.hidden = true; }, 9000);
-    sayHi(`${partOfDay()}${nm ? ', ' + nm : ''}! I'm Kairo. Thanks for visiting. How are you doing today, and how can I help you?`); }, 1800);
+  window.__sayHi = sayHi;
+  (function waitBoot(n) {
+    if (!window.__booted) return n < 60 ? setTimeout(() => waitBoot(n + 1), 150) : null;
+    setTimeout(() => {
+      if (hiddenNow() || rec || !arrivedFresh()) return;
+      markGreeted(); const nm = (myName || '').split(' ')[0];
+      show(`<p><b>${partOfDay()}${nm ? ', ' + esc(nm) : ''}! 👋</b> Thanks for visiting Kairo. How are you doing today, and how can I help you?</p><p style="margin-top:6px;font-size:13px;color:var(--mute)">Tap me and talk — tap again when you’re done.</p>`); clearTimeout(hideT); hideT = setTimeout(() => { bub.hidden = true; }, 9000);
+      sayHi(`${partOfDay()}${nm ? ', ' + nm : ''}! I'm Kairo. Thanks for visiting. How are you doing today, and how can I help you?`);
+    }, 900);
+  })(0);
 })();
 document.addEventListener('click', e => { const d = document.querySelector('.dl[open]'); if (d && (!d.contains(e.target) || e.target.closest('.dlm button'))) d.open = false; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !$('#mpage').hidden && !$('#sheet').classList.contains('on')) closeMatchesPage(); });
@@ -2248,7 +2275,13 @@ function initVoice() {
     dict.onState(({state}) => {
       const live = state === 'listening' || state === 'starting';
       $('#micBtn').classList.toggle('live', live); $('#hOrb').classList.toggle('listen', live);
-      if (live) { $('#mid').textContent = 'Listening — tap the mic when you\'re done'; clearInterval(silenceT); silenceT = setInterval(() => { if (heard.trim() && Date.now() - lastHeard > 10000) dict.stop().catch(() => {}); }, 300); }
+      if (live) { $('#mid').textContent = 'Listening… speak your answer'; clearInterval(silenceT); silenceT = setInterval(() => {   // smart end: a clear match to an on-screen option sends fast; free speech waits a little longer; tapping the mic always sends now
+          const h = heard.trim(); if (!h) return;
+          const items = (curOpts && curOpts.items) || [], multi = curOpts && curOpts.kind === 'multi';
+          const hit = items.length && matchSpoken(h, items, multi);
+          const wait = hit ? (multi ? 1800 : 1200) : 3000;
+          if (Date.now() - lastHeard > wait) dict.stop().catch(() => {});
+        }, 200); }
       if (state === 'idle') { clearInterval(silenceT); clearTimeout(quietT); const t = heard.trim(); heard = ''; const was = autoSend; autoSend = false;
         if (was && t) { quietTries = 0; heardAnswer(t); }
         else if (was && handsFree && voiceOn && quietTries < 1 && (curOpts.items || []).length) { quietTries++; listenNext = true; tts.speak('Take your time. Just say your answer, or tap one.', {rate:1.04}).catch(() => {}); }
@@ -2266,7 +2299,7 @@ function initVoice() {
       const on = state === 'speaking' || state === 'starting';
       $('#hOrb').classList.toggle('busy', on || busy); $('#startBtn').classList.toggle('talking', on);
       if (state === 'idle' && reason === 'completed' && dict && !busy && !$('#dock').hidden) {
-        if (handsFree && listenNext && !$('#sheet').classList.contains('on')) { listenNext = false; setTimeout(() => { if (!busy && !dict.active() && !(tts && tts.active())) startMic(); }, 250); }
+        if (handsFree && listenNext && chatOnScreen()) { listenNext = false; setTimeout(() => { if (!busy && !dict.active() && !(tts && tts.active())) startMic(); }, 250); }
         else { $('#micBtn').classList.add('invite'); $('#mid').textContent = 'Tap the mic and answer'; }
       }
     });
@@ -2283,7 +2316,7 @@ render();
   let lo = false; try { lo = !!s0.uid && localStorage.getItem('baLoggedOut_' + s0.uid) === '1'; } catch {}
   if (!db || !user || lo) {
     if (!user && s0.uid === undefined) return gate('Kairo couldn\'t reach the server. Check your connection and reload.');
-    initVoice(); await loadFeed(); enterGuest(); render(); return;
+    initVoice(); await loadFeed(); enterGuest(); render(); window.__booted = true; return;
   }
   uid = await user.id(); if (!uid) return gate();
   try { const me = await user.me(); if (me) { myName = tc(me.name || ''); myEmail = me.email || ''; } } catch {}
@@ -2318,9 +2351,12 @@ render();
   if (profile.resumeText && turns.length && !(typeof didPending !== 'undefined' && didPending)) {
     const fresh = profile.lastScoredAt ? [...jobs.values()].filter(j => j.status !== 'closed' && Date.parse(j.addedOn || 0) > profile.lastScoredAt - 864e5).length : 0;
     const wo = [...new Set([...(fresh ? ['Find new matches'] : []), ...defaultOpts().items])].slice(0, 4);
-    turns.push({role:'assistant', local:true, content:`Welcome back${myName ? ', ' + myName.split(' ')[0] : ''} 👋${fresh ? ` ${fresh} new role${fresh === 1 ? '' : 's'} since your last visit.` : ''}\nOPTIONS: ${wo.join(' | ')}`});
+    const nm = myName ? myName.split(' ')[0] : '', hi = arrivedFresh();
+    turns.push({role:'assistant', local:true, content:`${hi ? partOfDay() : 'Welcome back'}${nm ? ', ' + nm : ''} 👋 ${hi ? 'Welcome back — how are you doing today? ' : ''}${fresh ? `${fresh} new role${fresh === 1 ? '' : 's'} since your last visit. ` : ''}What shall we do next?\nOPTIONS: ${wo.join(' | ')}`});
+    if (hi) { markGreeted(); window.__chatHi = `${partOfDay()}${nm ? ', ' + nm : ''}! Welcome back. How are you doing today? ${fresh ? fresh + ' new roles since your last visit. ' : ''}What shall we do next?`; }
   }
-  render();
+  render(); window.__booted = true;
+  if (window.__chatHi && window.__sayHi) { window.__sayHi(window.__chatHi); window.__chatHi = null; }
   let mpBoot = location.hash === '#matches';
   matchCol().onSnapshotSlow(s => { matches.clear(); for (const d of s.docs) matches.set(d.id, {...d.data(), id:d.id}); render(); if (mpBoot && matches.size) { mpBoot = false; openMatchesPage(false); } else if (!$('#mpage').hidden) openMatchesPage(false); }, () => {});
   render();
