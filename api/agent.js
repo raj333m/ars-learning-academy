@@ -11,14 +11,15 @@ const MAIL_USER = clean(process.env.GMAIL_USER), MAIL_PASS = clean(process.env.G
 const WA = (clean(process.env.KAIRO_WHATSAPP) || String(process.env.ADMIN_PHONES || '').split(/[,\s]+/)[0] || '').replace(/\D/g, '');
 const DAILY = { reg: 60, anon: 20 };
 
-const ACTIONS = ['none', 'upload', 'register', 'signin', 'answer_questions', 'show_matches', 'change_answers', 'start_over', 'practise', 'download', 'voice_on', 'voice_off', 'menu', 'sign_out', 'feedback'];
+const ACTIONS = ['none', 'open_role', 'apply_role', 'save_role', 'upload', 'register', 'signin', 'answer_questions', 'show_matches', 'change_answers', 'start_over', 'practise', 'download', 'voice_on', 'voice_off', 'menu', 'sign_out', 'feedback'];
 
 const SYS = `You are Kairo, the friendly voice and chat guide inside the "Kairo" web app, part of ARS Learning Academy.
 Speak like a warm, clear Indian-English career coach in her late twenties. Understand the user's intent even with typos, Hinglish or very short phrasing.
 Answer ONLY about Kairo and ARS Learning Academy. If a question is outside this app (news, coding help, other companies' policies, personal advice unrelated to using this app), say briefly that you can only help with Kairo and ARS, and offer the next useful step in the app.
 Never invent features, jobs, salaries or numbers. If you don't know, say so and suggest the closest real feature.
-Keep replies short: 1-3 sentences, plain words, no markdown, no lists. Give concrete on-screen directions (button names, colours, positions).
-Return JSON {"reply": string, "action": one of ${ACTIONS.join(', ')}}. Use an action only when the user clearly wants that thing done or shown now; otherwise "none".
+Always answer with only the JSON object. Keep replies short: 1-3 sentences, plain words, no markdown, no lists. Give concrete on-screen directions (button names, colours, positions).
+Return JSON {"reply": string, "action": one of ${ACTIONS.join(', ')}, "n": number}. Use an action only when the user clearly wants that thing done or shown now; otherwise "none".
+Roles on the Matches page are numbered 1, 2, 3… best fit first (the current list is in the state as "roles"). "option one", "first role", "top match", "number 2", "the Barclays one" all refer to that list: use open_role to show a role's details, apply_role to open its official listing, save_role to save it, and set "n" to the role number (1-based). Phrases like "open option one for details" mean open_role with n=1.
 
 WHAT THE APP IS
 - Kairo finds Business Analyst roles in banking regulatory reporting that need SQL (Teradata and Oracle), matches them to the user's resume, and links each role to its official job listing on the employer's own careers site.
@@ -69,11 +70,13 @@ async function gemini(q, ctx, history) {
   contents.push({ role: 'user', parts: [{ text: `Current screen and state: ${JSON.stringify(ctx || {}).slice(0, 800)}\n\nUser says: ${String(q).slice(0, 600)}` }] });
   const body = { systemInstruction: { parts: [{ text: SYS }] }, contents,
     generationConfig: { temperature: 0.4, maxOutputTokens: 350, responseMimeType: 'application/json',
-      responseSchema: { type: 'OBJECT', properties: { reply: { type: 'STRING' }, action: { type: 'STRING', enum: ACTIONS } }, required: ['reply', 'action'] } } };
+      responseSchema: { type: 'OBJECT', properties: { reply: { type: 'STRING' }, action: { type: 'STRING', enum: ACTIONS }, n: { type: 'INTEGER' } }, required: ['reply', 'action'] } } };
   let last = 'ai_failed'; const deadline = Date.now() + 12000;
+  const plain = { contents: [{ role: 'user', parts: [{ text: SYS + '\n\n' + contents[contents.length - 1].parts[0].text + '\n\nReply with only the JSON object.' }] }] };
   const call = async (m, gc, ms) => {
     const t0 = Date.now();
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify({ ...body, generationConfig: gc }), signal: AbortSignal.timeout(ms) });
+    const payload = gc === 'plain' ? { ...plain, generationConfig: { temperature: 0.4, maxOutputTokens: 350 } } : { ...body, generationConfig: gc };
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(payload), signal: AbortSignal.timeout(ms) });
     const j = await r.json().catch(() => ({}));
     console.log(`[agent] model=${m} status=${r.status} ms=${Date.now() - t0}${r.ok ? '' : ' error=' + JSON.stringify((j.error && j.error.message) || '').slice(0, 200)}`);
     return { r, j };
@@ -81,21 +84,22 @@ async function gemini(q, ctx, history) {
   for (const m of MODELS) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const left = deadline - Date.now(); if (left < 1500) break;
-      let gc = { ...body.generationConfig, thinkingConfig: { thinkingBudget: 0 } };
+      const base = body.generationConfig, { responseSchema, ...noSchema } = base;
+      const tries = [{ ...base, thinkingConfig: { thinkingBudget: 0 } }, base, noSchema, 'plain'];
       let res;
       try {
-        res = await call(m, gc, Math.min(6000, left));
-        if (res.r.status === 400 && /thinking/i.test((res.j.error && res.j.error.message) || '')) { gc = body.generationConfig; res = await call(m, gc, Math.min(6000, deadline - Date.now())); }
+        for (const gc of tries) { if (deadline - Date.now() < 1200) break; res = await call(m, gc, Math.min(6000, deadline - Date.now())); if (res.r.status !== 400 || /model|not found|not supported/i.test((res.j.error && res.j.error.message) || '')) break; }
       } catch (e) { last = String(e.message || e); continue; }
+      if (!res) break;
       const { r, j } = res;
       if (r.status === 404 || (r.status === 400 && /model|not found|not supported/i.test((j.error && j.error.message) || ''))) { last = 'model_not_found'; break; }
       if (r.status === 503 || r.status === 500) { last = (j.error && j.error.message) || 'busy'; await new Promise(z => setTimeout(z, 400)); continue; }
       if (!r.ok) throw Object.assign(new Error((j.error && j.error.message) || 'ai_failed'), { status: r.status });
       const t = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts.map(p => p.text || '').join('');
-      let o = {}; try { o = JSON.parse(t); } catch { o = { reply: String(t || '').trim(), action: 'none' }; }
+      let o = {}; try { o = JSON.parse(String(t || '').replace(/^```(json)?|```$/g, '').trim()); } catch { o = { reply: String(t || '').trim(), action: 'none' }; }
       if (!o.reply) { last = 'empty'; continue; }
       if (!ACTIONS.includes(o.action)) o.action = 'none';
-      return { reply: String(o.reply || '').slice(0, 700), action: o.action };
+      return { reply: String(o.reply || '').slice(0, 700), action: o.action, n: Number.isFinite(+o.n) ? Math.max(1, Math.round(+o.n)) : null };
     }
   }
   throw new Error(last || 'ai_failed');

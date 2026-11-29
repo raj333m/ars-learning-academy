@@ -1422,6 +1422,7 @@ const KB = [
   {k:/mic|microphone|voice|speak|listen|talk/, a:"Tap the orange mic at the bottom right, or just speak when I’m listening. If your browser asks, choose Allow. In Chrome you can also click the icon left of the address bar, then Microphone, then Allow."},
   {k:/mute|quiet|stop talking|sound|speaker/, a:"Tap the speaker icon at the top right to turn my voice off or on.", act:'voice_off'},
   {k:/change.*(answer|preference|city|cities|salary|package|designation)|edit.*answer/, a:"Sure — tap “Change an answer”, pick the one to update, and I’ll ask just that question again.", act:'change_answers'},
+  {k:/(open|show|view|details?).*(option|role|job|match)|(option|role) (one|two|three|\d)/, a:"Once your matches are ready, just say “open role 1”, “apply to role 2” or “save the third one” and I’ll do it. Let’s find your matches first.", act:'show_matches'},
   {k:/recruiter|hiring (team|manager)|\bhr\b|linked ?in|contact (person|details)|referral|reach out|connect with/, a:"Open a role’s Details on the Matches page and scroll to “Message the hiring team”. Tap “Copy message” for a ready note, then “Find recruiters on LinkedIn” — it opens a LinkedIn search for that company’s recruiters, where you can send it. Kairo doesn’t store personal recruiter contacts.", act:'show_matches'},
   {k:/(quick|those|the|your) questions|which questions|what questions|why .*(ask|need)|\bskip\b/, a:"I ask up to 9 quick questions — role, cities, package, SQL level, databases, regulatory areas, work mode, notice period and match level. Tap an option or just say it; say “skip” to move on."},
   {k:/privacy|private|data|safe|secure|who can see|delete/, a:"Your resume and answers are visible only to you. The admin sees anonymous usage counts only, and your data is deleted 10 days after you register — you can register again any time."},
@@ -1441,7 +1442,7 @@ const agentReady = fetch('/api/agent').then(r => r.json()).then(j => Object.assi
 function agentCtx() {
   const g = typeof guest !== 'undefined' && guest, mp = $('#mpage') && !$('#mpage').hidden;
   const q = mode === 'gaps' && gapQueue[gapIdx] ? gapQueue[gapIdx].question : '';
-  return {screen:g ? (pending ? 'first page, resume teaser shown, not registered' : 'first page, not signed in') : mp ? 'matches page' : q ? `answering quick questions; current question: ${q}` : (profile.resumeText ? 'chat after resume upload' : 'first page, signed in'), signedIn:!g, hasResume:!!(profile.resumeText || pending), matches:[...matches.values()].filter(m => jobOf(m)).length, firstName:(myName || '').split(' ')[0]};
+  return {screen:g ? (pending ? 'first page, resume teaser shown, not registered' : 'first page, not signed in') : mp ? 'matches page' : q ? `answering quick questions; current question: ${q}` : (profile.resumeText ? 'chat after resume upload' : 'first page, signed in'), signedIn:!g, hasResume:!!(profile.resumeText || pending), matches:[...matches.values()].filter(m => jobOf(m)).length, firstName:(myName || '').split(' ')[0], roles:rankedOpen().slice(0, 8).map((m, i) => `${i + 1}. ${jobOf(m).company} — ${jobOf(m).title} (${m.match}%)`)};
 }
 const ACT = {
   upload:{label:'Upload resume', run:() => $('#file').click(), at:() => (typeof guest !== 'undefined' && guest) || !profile.resumeText ? '#heroUp' : '#attBtn'},
@@ -1464,13 +1465,34 @@ function pointAt(sel) {
   el.classList.remove('hintglow'); void el.offsetWidth; el.classList.add('hintglow'); el.scrollIntoView({block:'center', behavior:'smooth'});
   setTimeout(() => el.classList.remove('hintglow'), 4200);
 }
+function rankedOpen() { return [...matches.values()].filter(m => jobOf(m) && isOpen(m)).sort((a, b) => b.match - a.match); }
+const ORD = {one:1, first:1, top:1, best:1, '1':1, '1st':1, two:2, second:2, '2':2, '2nd':2, three:3, third:3, '3':3, '3rd':3, four:4, fourth:4, '4':4, '4th':4, five:5, fifth:5, '5':5, '5th':5};
+function parseRoleCmd(q) {
+  const x = String(q).toLowerCase(), list = rankedOpen(); if (!list.length) return null;
+  if (!/(open|show|view|see|detail|apply|save|shortlist|heart|option|role|job|match|number|#)/.test(x)) return null;
+  let n = null; const m = x.match(/\b(option|role|job|match|number|no\.?|#)\s*(one|two|three|four|five|1st|2nd|3rd|4th|5th|[1-5])\b/) || x.match(/\b(first|second|third|fourth|fifth|top|best|1st|2nd|3rd|4th|5th)\b/) || x.match(/\b(one|two|three|four|five|[1-5])\b(?=.*\b(option|role|job|match|one)\b)/);
+  if (m) n = ORD[m[2] || m[1]];
+  if (!n) { const i = list.findIndex(z => x.includes(String(jobOf(z).company).toLowerCase())); if (i >= 0) n = i + 1; }
+  if (!n || n > list.length) return null;
+  const act = /apply/.test(x) ? 'apply_role' : /(save|shortlist|heart)/.test(x) ? 'save_role' : 'open_role';
+  return {action:act, n};
+}
+function doRole(action, n) {
+  const m = rankedOpen()[(n || 1) - 1]; if (!m) return false; const j = jobOf(m);
+  if (action === 'open_role') { closeSheet(); setTimeout(() => openPrep(m), 120); }
+  else if (action === 'apply_role') { const url = safeUrl(j.applyUrl) || safeUrl(j.sourceUrl); if (url) { pendingApply = {id:m.id, at:Date.now()}; window.open(url, '_blank'); } }
+  else if (action === 'save_role') { m.status = 'Saved'; saveMatch(m); render(); toast('Saved'); }
+  return true;
+}
 async function askAgent(q, where) {
   q = String(q || '').trim(); if (!q) return;
   const kb = kbAnswer(q); let out = null;
+  const rc = parseRoleCmd(q);
   const box0 = where !== 'chat' && $('#askLog');
   if (box0) { box0.insertAdjacentHTML('beforeend', `<div class="aq">${esc(q)}</div><div class="aa pending"><span class="orb busy" style="--s:22px"></span><div><p class="thinking"><i></i><i></i><i></i></p></div></div>`); box0.scrollTop = box0.scrollHeight; }
   if (where === 'chat') { turns.push({role:'user', content:q}); busy = true; $('#hOrb').classList.add('busy'); render(); }
-  if (AGENT.ai) {
+  if (rc) { const m = rankedOpen()[rc.n - 1], j = jobOf(m); out = {reply:rc.action === 'apply_role' ? `Opening the ${j.company} listing for “${j.title}”. Apply there — I’ll ask when you’re back.` : rc.action === 'save_role' ? `Saved role ${rc.n}: ${j.company} — ${j.title}.` : `Here are the details for role ${rc.n}: ${j.company} — ${j.title} (${m.match}% fit).`, action:rc.action, n:rc.n}; }
+  else if (AGENT.ai) {
     try {
       if (!tokNow()) { const a = await apiCall('auth?a=anon', {}); localStorage.setItem('arsTok', a.token); }
       out = await apiCall('agent', {op:'ask', q, ctx:agentCtx(), history:AGENT.history}, 15000);
@@ -1478,6 +1500,7 @@ async function askAgent(q, where) {
   }
   if (!out || !out.reply) out = kb ? {reply:kb.a, action:kb.act || 'none'} : {reply:`Sure — ask me anything about Kairo or ARS. For example: “how do I upload my resume?”, “how is my match % worked out?”, “how do I contact recruiters?” or “where do I practise SQL?”.`, action:'none'};
   AGENT.history.push({role:'user', text:q}, {role:'model', text:out.reply}); AGENT.history = AGENT.history.slice(-8);
+  if (/^(open|apply|save)_role$/.test(out.action || '')) { const ok2 = doRole(out.action, out.n || 1); if (!ok2) out.reply += ' (Find your matches first, then I can open a role.)'; out.action = 'none'; }
   const a = ACT[out.action], can = a && (!a.ok || a.ok());
   track({}, {helpAsks:1});
   if (where === 'chat') {
