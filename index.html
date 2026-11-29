@@ -145,8 +145,8 @@ a{color:var(--acc2)}
 .pulse b{font-size:24px;letter-spacing:-.02em;line-height:1.1}.pulse small{font-size:12px;color:var(--mute);font-weight:600}
 .pulse .hi b{color:var(--good)}
 .fit{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;font-size:12px;font-weight:600;color:var(--mute)}
-.fit .tk{height:7px;border-radius:7px;background:var(--soft);overflow:hidden}
-.fit .tk i{display:block;height:100%;border-radius:7px;width:var(--w);background:var(--c,var(--good));animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.fit .tk,.crsc .tk{height:7px;border-radius:7px;background:var(--soft);overflow:hidden}
+.fit .tk i,.crsc .tk i{display:block;height:100%;border-radius:7px;width:var(--w);background:var(--c,var(--good));animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grow{from{width:0}}
 .jc .co{display:flex;align-items:center;gap:8px}
 /* matches page */
@@ -431,22 +431,34 @@ body.chat-on:not(.mp-open) .askfab{display:none}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){.float{display:none}.hero h1{font-size:clamp(34px,9.5vw,44px)!important}.arslink{padding:7px 11px}.hbtn{width:38px;height:38px}.float span{font-size:11px;padding:6px 10px}.float span:nth-child(n+9){display:none}.float{-webkit-mask-image:radial-gradient(ellipse 70% 34% at 50% 52%,transparent 60%,#000 95%);mask-image:radial-gradient(ellipse 70% 34% at 50% 52%,transparent 60%,#000 95%)}.orbbtn{width:176px;height:176px}.orbbtn .orb{--s:116px}.col{padding:0 16px}.deck{margin:0 0 12px}.m.st{padding-left:0}.bar{grid-template-columns:92px 1fr 30px}.scan .sh{gap:14px}.ring.big{width:96px;height:96px}.ring.big b{font-size:28px}.card{padding:18px}}
-.talk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);pointer-events:none}
+.talk{position:fixed;left:0;top:0;z-index:36;width:112px;height:112px;will-change:transform;pointer-events:none}
 .talk>*{pointer-events:auto}
-.talkrow{display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(30,15,40,.55)}
-.talkbtn{display:flex;align-items:center;gap:12px;padding:4px 20px 4px 4px;border:0;border-radius:999px;background:linear-gradient(135deg,#2a1d3a,#1a1426);color:#fff;font:inherit;cursor:pointer;text-align:left;min-height:60px}
-.talkbtn .bot{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
-.talkt{display:flex;flex-direction:column;line-height:1.15}.talkt b{font-size:15px;font-weight:800}.talkt small{font-size:11.5px;opacity:.72;font-weight:600}
-.talkkb{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.talk.live .talkbtn{background:linear-gradient(135deg,#ff7a2f,#e2551a)}
-.talk.live .talkbtn .bot{animation:none;box-shadow:0 0 0 0 rgba(255,122,47,.6);animation:talkpulse 1.2s ease-out infinite}
-@keyframes talkpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
-.talkbub{max-width:min(460px,calc(100vw - 32px));padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(30,15,40,.5);font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
-.talkbub p{margin:0}.talkbub .you{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}.talkbub .x{float:right;margin:-4px -6px 0 8px;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;line-height:1}
+.talkbtn{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.drone{width:112px;height:112px;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 12px rgba(20,10,30,.35))}
+.drone .prop{transform-origin:60px 103px;animation:prop .12s linear infinite}
+@keyframes prop{to{transform:rotate(360deg)}}
+.drone .navr{animation:navb 1.1s steps(2) infinite}.drone .navg{animation:navb 1.1s steps(2) infinite .55s}.drone .strobe{animation:strobe 1.6s infinite}
+@keyframes navb{50%{opacity:.25}}@keyframes strobe{0%,8%{opacity:1}9%,100%{opacity:0}}
+.dscan{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(255,45,45,.42),rgba(255,45,45,0) 55deg,rgba(255,45,45,0) 180deg,rgba(40,220,140,.38) 185deg,rgba(40,220,140,0) 240deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:sweep 3.2s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.dhalo{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,60,60,.14),rgba(255,60,60,0) 62%);animation:halo 4s ease-in-out infinite;will-change:transform}
+@keyframes halo{0%,100%{background:radial-gradient(circle,rgba(255,60,60,.15),rgba(255,60,60,0) 62%)}50%{background:radial-gradient(circle,rgba(40,210,140,.14),rgba(40,210,140,0) 62%)}}
+.dring{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid rgba(255,70,70,.6);pointer-events:none;animation:dring 2.2s ease-out infinite}
+@keyframes dring{from{transform:scale(.6);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.talklbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:-6px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.talklbl b{display:inline-block;padding:6px 12px;border-radius:999px;background:#1a1426;color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 8px 18px -10px rgba(0,0,0,.6);cursor:pointer}
+.talklbl small{display:none}
+.talkkb{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}.talkkb .ic{width:16px;height:16px}
+.talk.live .talklbl b{background:linear-gradient(135deg,#ff4a3d,#d62a1e)}
+.talk.live .dscan{animation-duration:1s;background:conic-gradient(from 0deg,rgba(255,45,45,.6),rgba(255,45,45,0) 70deg,rgba(255,45,45,0) 360deg)}
+.talk.live .dring{border-color:rgba(255,50,50,.9);animation-duration:1s}
+.talkbub{position:fixed;left:0;top:0;z-index:37;max-width:min(330px,calc(100vw - 24px));padding:12px 16px;border-radius:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(30,15,40,.5);font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.talkbub p{margin:0}.talkbub .you{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}.talkbub .x{float:right;margin:-4px -6px 0 8px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;line-height:1}
+body.sheet-on .dhalo,body.chat-on:not(.mp-open) .dhalo,body.sheet-on .talkbub,body.chat-on:not(.mp-open) .talkbub{display:none!important}
+@media(max-width:520px){.talk{width:88px;height:88px}.drone{width:88px;height:88px}.dscan{width:180px;height:180px;margin:-90px 0 0 -90px}.dhalo{width:380px;height:380px;margin:-190px 0 0 -190px}}
+@media(prefers-reduced-motion:reduce){.drone .prop,.dscan,.dhalo,.dring,.drone .navr,.drone .navg,.drone .strobe{animation:none}}
 body.sheet-on .talk,body.chat-on:not(.mp-open) .talk{display:none}
 body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-@media(max-width:520px){.talkbtn{min-height:54px;padding-right:16px}.talkt b{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.talk.live .talkbtn .bot{animation:none}}
 .mcap{margin:30px 0 0;width:100%;text-align:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .marq .md i,.marq .mc i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;flex:none}
 .marq .md i{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
@@ -507,6 +519,29 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
 @media(max-width:520px){.fbcgo{display:none}}
 .regtop[hidden]{display:none!important}
 .fbintro .row{margin-top:20px}
+.nores{margin:12px auto 0;display:block;border:0;background:none;font:inherit;font-size:14px;color:var(--mute);cursor:pointer;padding:6px 10px;border-radius:12px}.nores b{color:var(--acc2)}.nores:hover{background:var(--panel)}
+.bld h2{margin:0 0 6px}.bldl{display:grid;gap:10px;margin:16px 0}
+.bldc{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+.bldc:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 14px 28px -18px var(--glow)}
+.bldn{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#ff8a3d,#e2551a);color:#fff}
+.bldt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bldt b{font-size:16px}.bldc p{margin:4px 0;font-size:13.5px;line-height:1.45}.bldc small{color:var(--mute);font-weight:600;font-size:12px}
+.bldgo{margin-left:auto;flex:none;font-weight:800;color:var(--acc2);font-size:13px;white-space:nowrap}
+.bldwhy{font-size:13.5px;line-height:1.5;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 7%,var(--panel))}
+.blddis{font-size:12.5px;line-height:1.5;color:var(--mute);margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--line)}
+@media(max-width:520px){.bldgo{display:none}}
+.chip.cr{margin-left:8px;font-size:11.5px;padding:3px 8px}.chip.cr.good{background:color-mix(in srgb,#1f9d74 14%,transparent);color:#147a59}.chip.cr.warn{background:color-mix(in srgb,#f0a53a 18%,transparent);color:#9a5d00}.chip.cr.bad{background:color-mix(in srgb,#e0533d 14%,transparent);color:#b23a26}
+.crev{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px 16px}
+.crhead{display:flex;gap:12px;align-items:flex-start}.crhead p{margin:0;font-size:14px;line-height:1.5}
+.crv{flex:none;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:999px;color:#fff}.crv.good{background:#1f9d74}.crv.warn{background:#d98a1c}.crv.bad{background:#d04a35}
+.crsrc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0}
+.crsrc a{display:grid;gap:2px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg)}.crsrc a:hover{border-color:var(--acc)}
+.crsrc b{font-size:18px}.crsrc span{font-size:12.5px;font-weight:700}.crsrc small{font-size:11.5px;color:var(--mute)}
+.crsc{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;gap:6px 10px;align-items:center;font-size:13px}.crsc b{font-size:12.5px}
+.crfrom{margin:4px 0 0;font-size:11.5px;color:var(--mute)}
+.crpc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.crpc ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5}.crpc b.g{color:#147a59}.crpc b.r{color:#b23a26}
+.crnote{font-size:11.5px;color:var(--mute);margin:12px 0 6px;line-height:1.45}
+.crlinks{display:flex;gap:8px;flex-wrap:wrap}.crlinks a{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none}.crlinks a:hover{border-color:var(--acc)}
+@media(max-width:520px){.crpc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -534,6 +569,7 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
     <h1 id="heroH"><span id="hiName"></span>Your next<br><em id="roleWord">role</em><span class="caret"></span></h1>
     <p class="lead">Drop your resume. I'll find the roles that truly fit — you just talk.</p>
     <button class="up" id="heroUp"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload resume</button>
+    <button type="button" class="nores" id="noRes">No resume yet? <b>Build one with AI ›</b></button>
     <div class="live" id="live" aria-hidden="true"></div>
     <div class="vals"><div class="v1"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i>Find roles<small>80%+ fit</small></div><a class="v2" href="/ars" id="valPrac"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg></i>Practise<small>AI interviews</small></a><a class="v3" href="/ars#exam" id="valCert"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></i>Get certified<small>60-min exam</small></a></div>
     <p class="mcap">Roles I search · cities I cover</p><div class="marq" id="marq" aria-hidden="true"></div>
@@ -542,7 +578,14 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
   <section id="stream" aria-live="polite"></section>
 </main>
 
-<div class="talk" id="talk"><div class="talkbub" id="talkBub" role="status" aria-live="polite" hidden></div><div class="talkrow"><button type="button" class="talkbtn" id="talkBtn" aria-label="Tap to talk to Kairo"><span class="bot sm"><svg viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="6" r="4" fill="#ff7a2f"/><rect x="10" y="14" width="44" height="34" rx="14" fill="#fff"/><rect x="15" y="20" width="34" height="20" rx="10" fill="#241a35"/><g class="eyes"><circle cx="25" cy="30" r="4" fill="#7ef0c4"/><circle cx="39" cy="30" r="4" fill="#7ef0c4"/></g><path d="M27 36q5 3 10 0" stroke="#7ef0c4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="54" y="25" width="6" height="12" rx="3" fill="#ff7a2f"/><rect x="22" y="48" width="20" height="9" rx="4.5" fill="#fff"/></svg></span><span class="talkt"><b id="talkT">Tap to talk</b><small id="talkS">Ask or tell Kairo anything</small></span></button><button type="button" class="talkkb" id="talkKb" aria-label="Type a question instead" title="Type instead"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></button></div></div>
+<div class="dhalo" id="dHalo" aria-hidden="true"></div>
+<div class="talkbub" id="talkBub" role="status" aria-live="polite" hidden></div>
+<div class="talk" id="talk"><span class="dscan" aria-hidden="true"></span><span class="dring" aria-hidden="true"></span><button type="button" class="talkbtn" id="talkBtn" aria-label="Tap to talk to Kairo"><svg class="drone" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dgb" x1="0" x2="1"><stop offset="0" stop-color="#262b35"/><stop offset=".5" stop-color="#5d6678"/><stop offset="1" stop-color="#262b35"/></linearGradient></defs>
+<path d="M7 52 L58 47 L62 47 L113 52 L113 57 L62 56 L58 56 L7 57 Z" fill="#3f4655" stroke="#1d2129" stroke-width=".8"/><path d="M7 52 L58 47 L62 47 L113 52" stroke="#8a93a5" stroke-width="1" fill="none"/>
+<rect x="55" y="16" width="10" height="86" rx="5" fill="url(#dgb)"/><ellipse cx="60" cy="22" rx="7.5" ry="10" fill="#6b7486"/><circle cx="60" cy="16" r="3.2" fill="#1b1f27"/><circle cx="59" cy="15" r="1" fill="#ff5a4a"/>
+<path d="M60 92 L44 108 M60 92 L76 108" stroke="#4d5464" stroke-width="5" stroke-linecap="round"/>
+<g class="prop"><rect x="58.5" y="96" width="3" height="14" rx="1.5" fill="#22262e"/><rect x="53" y="101.5" width="14" height="3" rx="1.5" fill="#22262e"/></g>
+<circle class="navr" cx="8" cy="54.5" r="3.2" fill="#ff2a2a"/><circle class="navg" cx="112" cy="54.5" r="3.2" fill="#22e08a"/><circle class="strobe" cx="60" cy="84" r="2.4" fill="#fff"/></svg></button><div class="talklbl"><b id="talkT">Tap to talk</b><small id="talkS"></small><button type="button" class="talkkb" id="talkKb" aria-label="Type a question instead" title="Type instead"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></button></div></div>
 <section class="mpage" id="mpage" hidden aria-label="Your matches">
   <header class="mph"><div class="col mphin"><button type="button" class="mpback" id="mpBack" aria-label="Back to Kairo"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mpt"><b>Your matches</b><small id="mpSub">Best fit first</small></div><span style="flex:1"></span><button type="button" class="mpic" id="mpHome" title="Back to home (fresh start)" aria-label="Back to home"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button><button type="button" class="mpic" id="mpOut" title="Log out" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button><details class="dl"><summary class="btn p" aria-label="Download your matches"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="dlt">Download</span></summary><div class="dlm"><button type="button" data-a="xlsx"><span class="dli x">XLS</span><div><b>Excel</b><small>Every role, sortable</small></div></button><button type="button" data-a="pdf"><span class="dli p">PDF</span><div><b>PDF</b><small>Clean summary to share</small></div></button></div></details></div></header>
   <div class="col" id="mpBody"></div>
@@ -807,7 +850,7 @@ function cardHtml(m) {
   const thr = profile.prefs.threshold || 80, fb = m.feedback || {};
   const meta = [j.location, j.workMode, j.experience].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('');
   return `<article class="jc${m.nearMiss ? ' near' : ''}" data-id="${esc(m.id)}">
-    <div class="jh"><div class="ring ${fitCls(m.match)}" style="--p:${clamp(m.match)}"><b>${clamp(m.match)}<small>%</small></b></div><div><div class="co">${avatar(j.company)}${esc(j.company)}</div><h4>${esc(j.title)}</h4></div></div>
+    <div class="jh"><div class="ring ${fitCls(m.match)}" style="--p:${clamp(m.match)}"><b>${clamp(m.match)}<small>%</small></b></div><div><div class="co">${avatar(j.company)}${esc(j.company)}${compChip(j)}</div><h4>${esc(j.title)}</h4></div></div>
     <div class="chips">${m.status === 'Saved' ? `<span class="chip ink">${I.heart}Saved</span>` : isApplied(m.status) ? `<span class="chip g">${I.check}Applied</span>` : ''}${m.match >= 85 ? '<span class="chip g">Strong fit</span>' : m.match >= thr ? '<span class="chip a">Good fit</span>' : '<span class="chip">Near miss</span>'}${meta}</div>
     ${(() => { const miss = scoreJob(j).miss; return `<div class="fit">${m.parts ? Object.entries(m.parts).map(([k, v]) => `<span>${k}</span><div class="tk"><i style="--w:${clamp(v)}%;--c:var(--${v >= 80 ? 'good' : v >= 55 ? 'warn' : 'bad'})"></i></div>`).join('') : ''}<span>Gaps</span><div class="gapx ${miss.length ? '' : 'none'}" title="Asked in the job description but not found in your resume">${miss.length ? esc(miss.join(' · ')) : 'None — your resume covers every keyword'}</div></div>`; })()}
     <div class="row">${safeUrl(j.applyUrl) ? `<a class="btn p" href="${esc(safeUrl(j.applyUrl))}" target="_blank" rel="noopener" data-a="apply">Apply</a>` : `<button class="btn p" data-a="prep">Details</button>`}
@@ -837,6 +880,7 @@ function turnHtml(t, i, lastAi) {
   return '';
 }
 function render() {
+  setLiveN();
   const started = turns.length > 0 || !!profile.resumeText;
   $('#hero').hidden = started; $('#dock').hidden = !started; $('#steps').hidden = !started; $('#navBar').hidden = !started; document.body.classList.toggle('chat-on', started);
   let lastAi = -1; turns.forEach((t, i) => { if (t.role === 'assistant') lastAi = i; });
@@ -1025,7 +1069,14 @@ async function send(text) {
 }
 
 /* ---------- matching (free, in the browser) ---------- */
-let feedInfo = {};
+let feedInfo = {}, COMP = {}, compInfo = {};
+// "N roles live" appears only once there's a resume to match against — it's the nudge to register / open matches
+function setLiveN() {
+  const el = $('#liveN'); if (!el) return;
+  const n = [...jobs.values()].filter(j => j.status !== 'closed').length, has = !!(profile.resumeText || (typeof pending !== 'undefined' && pending));
+  if (n && has) { el.innerHTML = `<i class="ldot"></i>${n} role${n > 1 ? 's' : ''} live · verified`; el.title = `Checked on the employers' own careers sites${feedInfo.updated ? ' · updated ' + feedInfo.updated : ''}`; el.classList.add('on'); }
+  else { el.textContent = 'BA job agent'; el.title = ''; el.classList.remove('on'); }
+}
 const hue = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const avatar = c => `<span class="av" style="--h:${hue(c)}">${esc(String(c || '?').replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?')}</span>`;
 const BUBBLES = ["Hi, I'm Kairo 👋", 'Tap me for a quick intro', 'Teradata? Oracle? Love it.', 'Your next role awaits ✨', 'No typing needed 🎙️'];
@@ -1062,11 +1113,11 @@ async function loadFeed() {
   try {
     const r = await fetch('/kairo-jobs.json', {cache:'no-cache'}); const d = await r.json();
     feedInfo = {updated:d.updated || ''}; jobs.clear();
+    fetch('/kairo-companies.json', {cache:'no-cache'}).then(r => r.json()).then(c => { COMP = c.companies || {}; compInfo = c; }).catch(() => {});
     for (const j of d.jobs || []) if (j && j.id) jobs.set(j.id, j);
   } catch {}
   fillMarquee();
-  { const n = [...jobs.values()].filter(j => j.status !== 'closed').length, el = $('#liveN');
-    if (el && n) { el.innerHTML = `<i class="ldot"></i>${n} role${n > 1 ? 's' : ''} live · verified`; el.title = `Checked on the employers' own careers sites${feedInfo.updated ? ' · updated ' + feedInfo.updated : ''}`; el.classList.add('on'); } }
+  setLiveN();
   if (!liveT && !window.__liveStarted) { window.__liveStarted = true; startLiveHero(); }
 }
 function myYears() { const r = readiness(); if (r.totalExp != null && r.totalExp !== '') return Number(r.totalExp); const p = profile.prefs; if (profile.scan && profile.scan.years) return profile.scan.years; return p.expMin != null && p.expMax != null ? (p.expMin + p.expMax) / 2 : null; }
@@ -1357,7 +1408,7 @@ async function guestResume(f) {
   let t = '';
   try { t = (await readFile(f)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); } catch { return toast('I couldn\'t open that file.'); }
   if (t.length < 150) return toast('I couldn\'t read text in that file — try a PDF or Word version.');
-  pending = {text:t.slice(0, 40000), fileName:f.name};
+  pending = {text:t.slice(0, 40000), fileName:f.name}; setTimeout(setLiveN, 0);
   try { sessionStorage.setItem('kairoPending', JSON.stringify(pending)); } catch {}
   const keep = profile.resumeText; profile.resumeText = pending.text;
   const q = localScan(pending.text); if (q.location && !profile.prefs.locations.length) profile.prefs.locations = [q.location];
@@ -1502,7 +1553,7 @@ const KB = [
   {k:/download|excel|pdf|export/, a:"On the Matches page tap “Download” at the top right and choose Excel or PDF.", act:'download'},
   {k:/(voice|sound|speaker|talking|speak).{0,12}\b(on|back|unmute)\b|\bunmute/, a:"Done — my voice is on. Tap the speaker icon at the top right any time to mute me.", act:'voice_on'},
   {k:/mute|quiet|stop talking|(voice|sound|speaker).{0,12}\boff\b/, a:"Done — I’ll stay quiet. Tap the speaker icon at the top right to turn my voice back on.", act:'voice_off'},
-  {k:/mic|microphone|speak|listen|talk/, a:"Tap “Tap to talk” at the bottom of the screen, say what you need, then tap it again when you’re done — I’ll take it from there. If your browser asks, choose Allow (or click the icon left of the address bar → Microphone → Allow)."},
+  {k:/mic|microphone|speak|listen|talk/, a:"Tap the flying drone (“Tap to talk”) near the bottom of the screen, say what you need, then tap it again when you’re done — I’ll take it from there. If your browser asks, choose Allow (or click the icon left of the address bar → Microphone → Allow)."},
   {k:/change.*(answer|preference|city|cities|salary|package|designation)|edit.*answer/, a:"Sure — tap “Change an answer”, pick the one to update, and I’ll ask just that question again.", act:'change_answers'},
   {k:/(open|show|view|details?).*(option|role|job|match)|(option|role) (one|two|three|\d)/, a:"Once your matches are ready, just say “open role 1”, “apply to role 2” or “save the third one” and I’ll do it. Let’s find your matches first.", act:'show_matches'},
   {k:/recruiter|hiring (team|manager)|\bhr\b|linked ?in|contact (person|details)|referral|reach out|connect with/, a:"Open a role’s Details on the Matches page and scroll to “Message the hiring team”. Tap “Copy message” for a ready note, then “Find recruiters on LinkedIn” — it opens a LinkedIn search for that company’s recruiters, where you can send it. Kairo doesn’t store personal recruiter contacts.", act:'show_matches'},
@@ -1672,6 +1723,35 @@ function fieldsHtml(m, j) {
     19:r.outreach ? `${esc(r.applyTip)}<br><br>“${esc(r.outreach)}”` : wait, 20:r.mock ? r.mock.map(x => `<b style="color:var(--ink);font-size:14px">${esc(x.q)}</b>${esc(x.points)}`).join('<br><br>') + (r.gapQuestion ? `<br><br><b style="color:var(--ink);font-size:14px">Likely gap question</b>${esc(r.gapQuestion)}` : '') : wait};
   return `<ul class="flds">${FIELDS.map((f, i) => on(i + 1) ? `<li><b>${i + 1}. ${esc(f)}</b>${v[i + 1]}</li>` : '').join('')}</ul>`;
 }
+const compOf = j => { const k = String(j.company || '').trim(); return COMP[k] || Object.entries(COMP).find(([n]) => k.toLowerCase().startsWith(n.toLowerCase()))?.[1] || null; };
+function compChip(j) { const c = compOf(j); if (!c) return ''; const r = (c.sources.find(x => x.rating) || {}).rating; return `<span class="chip cr ${c.tone}" title="Employee sentiment from ${esc(c.sources.map(x => x.site).join(' and '))}">★ ${r ? r.toFixed(1) : '—'} · ${esc(c.verdict)}</span>`; }
+function compBlock(j) {
+  const c = compOf(j), q = encodeURIComponent(j.company || '');
+  const links = `<div class="crlinks"><a href="https://www.glassdoor.co.in/Search/results.htm?keyword=${q}" target="_blank" rel="noopener">Glassdoor ↗</a><a href="https://www.ambitionbox.com/search?CompanySearch=${q}" target="_blank" rel="noopener">AmbitionBox ↗</a><a href="https://www.google.com/search?q=${q}+employee+reviews" target="_blank" rel="noopener">Google ↗</a></div>`;
+  if (!c) return `<div class="lbl">Is ${esc(j.company)} a good place to work?</div><div class="crev"><p class="jdtx" style="margin:0 0 8px">I haven't summarised reviews for ${esc(j.company)} yet. Read what employees say before you apply:</p>${links}</div>`;
+  const bar = v => `<div class="tk"><i style="--w:${Math.round(v / 5 * 100)}%;--c:var(--${v >= 3.6 ? 'good' : v >= 3 ? 'warn' : 'bad'})"></i></div>`;
+  return `<div class="lbl">Is ${esc(c.name)} a good place to work?</div><div class="crev">
+    <div class="crhead"><span class="crv ${c.tone}">${esc(c.verdict)}</span><p>${esc(c.summary)}</p></div>
+    <div class="crsrc">${c.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${x.rating ? '★ ' + x.rating.toFixed(1) : 'Scores'}</b><span>${esc(x.site)}${x.reviews ? ' · ' + esc(x.reviews) + ' reviews' : ''}</span><small>${esc(x.extra)}</small></a>`).join('')}</div>
+    <div class="crsc">${Object.entries(c.scores).map(([k, v]) => `<span>${esc(k)}</span>${bar(v)}<b>${v.toFixed(1)}</b>`).join('')}</div><p class="crfrom">Scores out of 5 · ${esc(c.scoresFrom)}</p>
+    <div class="crpc"><div><b class="g">What employees like</b><ul>${c.pros.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><b class="r">What they'd change</b><ul>${c.cons.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    <p class="crnote">Checked ${esc(compInfo.checked || '')}. ${esc(compInfo.note || '')} Read the latest:</p>${links}</div>`;
+}
+const BUILDERS = [
+  {n:'Teal', url:'https://www.tealhq.com/', price:'Free plan · paid from about $13/week', tag:'Best free start', why:'Generous free builder plus a job tracker and a match score against each job description — handy when you apply to many BA roles.', tp:'Trustpilot 4.3'},
+  {n:'Kickresume', url:'https://www.kickresume.com/', price:'Free plan · Premium from about $8/month (yearly)', tag:'Best AI first draft', why:'Writes a strong first draft from your job title and lets you download free resumes without a watermark.', tp:'Trustpilot 4.6'},
+  {n:'Rezi', url:'https://www.rezi.ai/', price:'Free (1 resume) · $29/month or $149 lifetime', tag:'Best for ATS', why:'Built around applicant-tracking systems — keyword targeting and an ATS score, so banks\' screening software can read your resume.', tp:'Reviewers rate it highly for ATS'},
+  {n:'Enhancv', url:'https://enhancv.com/', price:'Limited free · paid from about $16.50/month', tag:'Best design + checks', why:'Clean, modern layouts with built-in ATS checks — works best when you import an existing resume and polish it.', tp:'Trustpilot 4.6'},
+  {n:'Jobscan', url:'https://www.jobscan.co/', price:'5 free scans a month · paid $49.95/month', tag:'Tailor to one job', why:'Compares your resume with a specific job description and shows the exact keywords you are missing — the same idea as Kairo\'s gaps.', tp:'Widely used ATS checker'},
+];
+function openBuilders() {
+  openSheet(`<div class="bld"><h2>No resume yet? Build one with AI</h2><p class="sub">Five well-reviewed AI resume builders. Pick one, make your resume, download it as PDF or Word — then come back and upload it here.</p>
+    <div class="bldl">${BUILDERS.map((b, i) => `<a class="bldc" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="bldn">${i + 1}</span><div><div class="bldt"><b>${esc(b.n)}</b><span class="chip g">${esc(b.tag)}</span></div><p>${esc(b.why)}</p><small>${esc(b.price)} · ${esc(b.tp)}</small></div><span class="bldgo">Open ↗</span></a>`).join('')}</div>
+    <div class="bldwhy"><b>Why these five?</b> They are the names that keep coming top in independent 2026 reviews and user ratings (Trustpilot, Zapier, Jobscan and similar round-ups) for ease of use, AI writing quality and ATS-friendliness — what matters most for banking BA roles. Prices are list prices seen in November 2026 and can change.</div>
+    <p class="blddis"><b>Disclaimer:</b> these links open independent third-party websites. Kairo and ARS Learning Academy have no partnership with them, receive no payment, and do not share your data with them. Their services, prices, terms, privacy and how they handle your information are entirely outside the scope and control of this application — please read their terms before signing up or paying.</p>
+    <div class="row" style="margin-top:16px"><button class="btn p" id="bldUp">I have my resume — upload it</button></div></div>`);
+  $('#bldUp').onclick = () => { closeSheet(); setTimeout(() => $('#file').click(), 150); };
+}
 function openPrep(m) {
   const j = jobOf(m); if (!j) return;
   const sc = scoreJob(j), r = m.report || localReport(j, sc), l = arsLink(j), apply = safeUrl(j.applyUrl) || safeUrl(j.sourceUrl);
@@ -1685,6 +1765,7 @@ function openPrep(m) {
     <div class="chips">${meta.map(x => `<span class="chip">${esc(x)}</span>`).join('')}${when ? `<span class="chip g">${esc(when)}</span>` : ''}</div>
     <div class="jdact">${apply ? `<a class="btn p" data-a="apply" href="${esc(apply)}" target="_blank" rel="noopener">Apply on ${esc(j.company)} ↗</a>` : ''}${l ? `<a class="btn o" href="${esc(l.url)}" data-a="practise">${I.mic}Practise this interview</a>` : ''}</div>
     ${apply ? `<p class="jdhost">${I.check}Opens ${esc(j.company)}'s official job listing</p>` : ''}
+    ${compBlock(j)}
     ${parts ? `<div class="lbl">Why you fit</div><div class="fit">${Object.entries(parts).map(([k, v]) => `<span>${k}</span><div class="tk"><i style="--w:${clamp(v)}%;--c:var(--${v >= 80 ? 'good' : v >= 55 ? 'warn' : 'bad'})"></i></div>`).join('')}</div>` : ''}
     ${sc.hits.length ? `<div class="lbl">Skills they want that you have</div><div class="chips">${sc.hits.map(x => `<span class="chip g">${I.check}${esc(x)}</span>`).join('')}</div>` : ''}
     ${sc.miss.length ? `<div class="lbl">Brush up before the interview</div><div class="chips">${sc.miss.map(x => `<span class="chip a">${esc(x)}</span>`).join('')}</div>` : ''}
@@ -1965,7 +2046,7 @@ $('#ttsBtn').onclick = () => setVoice(!voiceOn);
 $('#mpBack').onclick = () => closeMatchesPage();
 $('#navHome').onclick = $('#mpHome').onclick = () => { closeMatchesPage(); askStartOver(true); };
 $('#navOut').onclick = $('#mpOut').onclick = () => signOut();
-document.addEventListener('click', e => { if (e.target.closest('[data-askbot]')) openAsk(true); });
+document.addEventListener('click', e => { if (e.target.closest('[data-askbot]')) openAsk(true); if (e.target.closest('#noRes')) openBuilders(); });
 (() => {                                           // always-visible "Tap to talk": tap to start, tap again when done
   const SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
   const wrap = $('#talk'), bub = $('#talkBub');
@@ -1981,7 +2062,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-askbot]'))
     if (rec) return finish();                       // second tap = "I'm done"
     if (tts) tts.stop().catch(() => {});
     fin = ''; last = Date.now(); let heardNow = '', blocked = false;
-    show('<p><i>Listening… speak now, then tap the robot.</i></p>', true);
+    show('<p><i>Listening… speak now, then tap the drone when you’re done.</i></p>', true);
     const r = new SRc(); r.lang = 'en-IN'; r.interimResults = true; r.continuous = true; rec = r;
     r.onresult = e => { let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += ' ' + e.results[i][0].transcript; else it += e.results[i][0].transcript; } heardNow = (fin + ' ' + it).trim(); last = Date.now(); show(`<span class="you">I’m hearing…</span><p>${esc(heardNow)}</p>`, true); };
     r.onerror = e => { if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { blocked = true; rec = null; } };
@@ -1990,15 +2071,47 @@ document.addEventListener('click', e => { if (e.target.closest('[data-askbot]'))
       rec = null; clearInterval(timer); ui(false);
       if (blocked) return show('<p>Your microphone is blocked for this site. Allow it from the 🔒 icon in the address bar — or tap the keyboard to type.</p>');
       const t = (heardNow || fin).trim();
-      if (!t) return show('<p>I didn’t hear anything. Tap the robot and try again.</p>');
+      if (!t) return show('<p>I didn’t hear anything. Tap the drone and try again.</p>');
       show(`<span class="you">You said</span><p><b>${esc(t)}</b></p><p class="thinking"><i></i><i></i><i></i></p>`, true);
       askAgent(t, 'talk');
     };
     timer = setInterval(() => { if (Date.now() - last > 10000) finish(); }, 500);   // safety: 10 s of silence
     try { r.start(); ui(true); } catch { rec = null; ui(false); show('<p>Couldn’t start the microphone. Tap the keyboard to type instead.</p>'); }
   };
-  $('#talkBtn').onclick = start;
+  $('#talkBtn').onclick = start; $('#talkT').onclick = start;
   $('#talkKb').onclick = () => { finish(); bub.hidden = true; openAsk(false); };
+  /* ---- flight: patrols the lower part of the screen, pauses while listening, talking or hovered ---- */
+  const halo = $('#dHalo'), drone = wrap.querySelector('.drone'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  let x = innerWidth + 60, y = innerHeight * .22, ang = -90, tm = 0, prev = performance.now(), hover = false;
+  wrap.addEventListener('pointerenter', () => { hover = true; }); wrap.addEventListener('pointerleave', () => { hover = false; });
+  const hiddenNow = () => { const c = document.body.classList; return c.contains('sheet-on') || (c.contains('chat-on') && !c.contains('mp-open')); };
+  function goal(W, H, sz) {
+    const minX = 10, maxX = W - sz - 10, yTop = Math.max(90, H - sz - 190), yBot = H - sz - 52;
+    if (still.matches) return {x:(W - sz) / 2, y:yBot};
+    const u = tm / 1000 * .16;
+    return {x:minX + (maxX - minX) * (.5 + .5 * Math.sin(u)), y:yTop + (yBot - yTop) * (.5 + .5 * Math.sin(u * 2.1 + 1.3))};
+  }
+  function frame(now) {
+    const dt = Math.min(64, now - prev); prev = now;
+    if (!hiddenNow()) {
+      const W = innerWidth, H = innerHeight, sz = wrap.offsetWidth || 96;
+      const hold = !!rec || !bub.hidden || hover;
+      if (!hold) tm += dt;
+      const g = goal(W, H, sz), k = still.matches ? 1 : Math.min(1, dt / 1000 * 1.6);
+      const vx = (g.x - x) * k, vy = (g.y - y) * k; x += vx; y += vy;
+      if (!still.matches && Math.hypot(vx, vy) > .15) { let a = Math.atan2(vy, vx) * 180 / Math.PI + 90, d = ((a - ang + 540) % 360) - 180; ang += d * Math.min(1, dt / 1000 * 3); }
+      else if (hold || still.matches) { const d = ((0 - ang + 540) % 360) - 180; ang += d * Math.min(1, dt / 1000 * 2); }
+      wrap.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      drone.style.transform = `rotate(${ang.toFixed(1)}deg)`;
+      halo.style.transform = `translate(${(x + sz / 2).toFixed(0)}px,${(y + sz / 2).toFixed(0)}px)`;
+      if (!bub.hidden) { const bw = bub.offsetWidth, bh = bub.offsetHeight; let by = y - bh - 12; if (by < 70) by = y + sz + 44; bub.style.transform = `translate(${Math.max(12, Math.min(W - bw - 12, x + sz / 2 - bw / 2)).toFixed(0)}px,${by.toFixed(0)}px)`; }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  let greeted0 = false; try { greeted0 = !!sessionStorage.getItem('kairoDroneHi'); } catch {}
+  if (!greeted0) setTimeout(() => { if (hiddenNow() || rec) return; try { sessionStorage.setItem('kairoDroneHi', '1'); } catch {} const nm = (myName || '').split(' ')[0];
+    show(`<p><b>Hi ${nm ? esc(nm) : 'there'}! 👋</b> Thanks for visiting Kairo. How can I help you today?</p><p style="margin-top:6px;font-size:13px;color:var(--mute)">Tap me and talk — tap again when you’re done.</p>`); clearTimeout(hideT); hideT = setTimeout(() => { bub.hidden = true; }, 7000); }, 1800);
 })();
 document.addEventListener('click', e => { const d = document.querySelector('.dl[open]'); if (d && (!d.contains(e.target) || e.target.closest('.dlm button'))) d.open = false; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !$('#mpage').hidden && !$('#sheet').classList.contains('on')) closeMatchesPage(); });

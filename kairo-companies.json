@@ -1,0 +1,47 @@
+{
+  "checked": "29 Nov 2026",
+  "note": "Ratings are employee reviews published on Glassdoor and AmbitionBox, read on the date above. Pros and cons are Kairo's own summary of recurring themes in those reviews, not quotes. Experiences differ a lot by team and manager.",
+  "companies": {
+    "EXL": {
+      "name": "EXL Service",
+      "verdict": "Mixed",
+      "tone": "warn",
+      "summary": "Stable, large analytics employer with real job security; reviews split on pay rises and promotions, and experience depends heavily on the account you land in.",
+      "sources": [
+        {"site": "Glassdoor", "rating": 3.5, "reviews": "8,156", "extra": "60% would recommend · 77% approve of CEO", "url": "https://www.glassdoor.co.in/Reviews/EXL-Service-Reviews-E37901.htm"},
+        {"site": "AmbitionBox", "rating": 3.7, "reviews": "7.7k", "extra": "61% report hybrid working", "url": "https://www.ambitionbox.com/reviews/exl-service-reviews"}
+      ],
+      "scores": {"Job security": 4.0, "Work-life balance": 3.7, "Culture": 3.5, "Skill growth": 3.4, "Salary": 3.1, "Promotions": 2.9},
+      "scoresFrom": "AmbitionBox",
+      "pros": ["Strong job security", "Hybrid / work-from-home options in many teams", "Wide client exposure in banking and insurance analytics"],
+      "cons": ["Appraisals and promotions rated lowest", "Workload spikes and weekend asks in some processes", "Quality of management varies by account"]
+    },
+    "Barclays": {
+      "name": "Barclays",
+      "verdict": "Positive",
+      "tone": "good",
+      "summary": "Well-regarded global bank with good work-life balance and pay in Pune; the common complaint is slow promotion beyond AVP level in India.",
+      "sources": [
+        {"site": "Glassdoor", "rating": 3.9, "reviews": "22,153 (global)", "extra": "78% would recommend · 84% approve of CEO", "url": "https://www.glassdoor.co.in/Reviews/Barclays-Reviews-E3456.htm"},
+        {"site": "AmbitionBox · Pune", "rating": null, "reviews": "", "extra": "Category scores for the Pune office", "url": "https://www.ambitionbox.com/reviews/barclays-reviews/pune-location"}
+      ],
+      "scores": {"Salary": 3.8, "Work-life balance": 3.8, "Culture": 3.7, "Job security": 3.7, "Skill growth": 3.5, "Promotions": 3.1},
+      "scoresFrom": "AmbitionBox (Pune office)",
+      "pros": ["Good work-life balance and flexible hours", "Hybrid set-up — often 2 days a week in office", "Competitive pay and strong brand on your CV"],
+      "cons": ["Promotions are slow, especially above AVP", "Growth in India seen as slower than in the UK", "Experience varies by department and manager"]
+    },
+    "Regnology": {
+      "name": "Regnology",
+      "verdict": "Be cautious",
+      "tone": "bad",
+      "summary": "Regulatory-reporting specialist — directly relevant experience for COREP / FINREP work — but a small review base with low scores for pay and career growth.",
+      "sources": [
+        {"site": "Glassdoor", "rating": 2.8, "reviews": "~90 (global, few from India)", "extra": "Around 36–48% would recommend", "url": "https://www.glassdoor.com/Reviews/Regnology-Group-Reviews-E6630435.htm"}
+      ],
+      "scores": {"Work-life balance": 3.4, "Culture": 3.0, "Career growth": 2.7, "Pay & benefits": 2.4},
+      "scoresFrom": "Glassdoor",
+      "pros": ["Good work-life balance and flexible hours", "Supportive colleagues and team leads", "Niche regulatory-reporting product expertise"],
+      "cons": ["Pay and increments rated low", "Decisions felt top-down by some employees", "Limited career development and recognition"]
+    }
+  }
+}

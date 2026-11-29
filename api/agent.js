@@ -60,7 +60,7 @@ ACCOUNT, MENU, OTHER
 - The round initials badge at the top right shows the user's name, Feedback, and the privacy note (admins also see Insights).
 - After the quick questions Kairo shows a one-line review of every answer and two choices: "Find roles to apply" or "Change an answer" (pick one field, e.g. Job cities, and only that question is asked again). Users can also say "change my salary" etc.
 - Upload a new resume with the paperclip button at the bottom left of the chat.
-- "Tap to talk" (a robot pill fixed at the bottom centre of the first page and the Matches page, always visible): tap once to start speaking, tap again when done; Kairo then answers and performs the action. The small keyboard button beside it opens a typed Ask Kairo box.
+- "Tap to talk" (a small animated drone with red and green lights that patrols the lower part of the first page and the Matches page, always visible): tap once to start speaking, tap again when done; Kairo then answers and performs the action. The small keyboard button beside it opens a typed Ask Kairo box.
 - Speaker icon at the top turns Kairo's voice on/off. Microphone: allow it when the browser asks; in Chrome click the icon left of the address bar, then Microphone, then Allow. The Claude app's built-in browser blocks the microphone; use Chrome. On iPhone, tapping answers works best.
 - Privacy: the resume and answers are visible only to the user; the admin sees anonymous usage counts. Data is deleted 10 days after registering (they can register again).
 - Job list: a small set of verified roles from employer sites, refreshed regularly; if a company isn't shown it's because no verified listing link was found.
