@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -205,6 +205,28 @@ details.hist summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px;align-it
 #emptyPane h1{font-weight:300;font-size:30px;margin:14px 0 8px}
 #emptyPane p{color:var(--muted);max-width:520px;margin:0 auto}
 .lockline{margin-top:28px;font-size:13px;color:var(--muted)}
+#booting{background:linear-gradient(180deg,#fff8f1,#ffeede)}
+.bootrun{text-align:center}
+.runr{width:min(340px,86vw);margin:0 auto;user-select:none}
+.rtrack{position:relative;height:96px;border-bottom:2px dashed rgba(226,85,26,.35)}
+.rh{position:absolute;bottom:0;width:10px;height:22px;margin-left:-5px;border-radius:3px 3px 0 0;background:linear-gradient(#ff9a4a,#e2551a)}
+.rh i{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:800 10px/1 system-ui,sans-serif;font-style:normal;color:#b5420f;background:#fff3ea;border:1px solid #ffd2b3;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.rflag{position:absolute;right:0;bottom:0;width:4px;height:70px;background:#3b2f4a;border-radius:2px}
+.rflag::before{content:"";position:absolute;left:4px;top:2px;width:30px;height:20px;background:linear-gradient(135deg,#1f9d74,#25c08c);clip-path:polygon(0 0,100% 20%,85% 50%,100% 80%,0 100%);transform-origin:left center;animation:rwave .6s ease-in-out infinite alternate}
+.rflag b{position:absolute;right:-6px;top:-22px;font:800 10.5px/1 system-ui,sans-serif;color:#147a59;white-space:nowrap}
+@keyframes rwave{to{transform:skewY(-6deg) scaleX(.9)}}
+.rman{position:absolute;bottom:1px;left:0;width:30px;height:44px;animation:rrun 3.6s linear infinite}
+.rjump{width:30px;height:44px;animation:rjump 3.6s ease-in-out infinite}
+.rman svg{width:30px;height:44px;overflow:visible}
+.rman .lg1{transform-origin:15px 26px;animation:rleg .28s ease-in-out infinite alternate}
+.rman .lg2{transform-origin:15px 26px;animation:rleg .28s ease-in-out infinite alternate-reverse}
+.rman .ar1{transform-origin:15px 15px;animation:rleg .28s ease-in-out infinite alternate-reverse}
+@keyframes rleg{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@keyframes rrun{0%{left:0}88%{left:calc(100% - 40px)}100%{left:calc(100% - 40px)}}
+@keyframes rjump{0%,14%{transform:none}21%{transform:translateY(-30px) rotate(-8deg)}28%,39%{transform:none}46%{transform:translateY(-30px) rotate(-8deg)}53%,64%{transform:none}71%{transform:translateY(-30px) rotate(-8deg)}78%,88%{transform:none}92%{transform:translateY(-12px)}96%,100%{transform:none}}
+.rmsg{margin:16px 0 0;text-align:center;font:600 14px/1.4 system-ui,sans-serif;color:#6b6178}
+.rmsg b{color:#2a1d3a}
+@media(prefers-reduced-motion:reduce){.rman,.rjump,.rman .lg1,.rman .lg2,.rman .ar1,.rflag::before{animation:none}.rman{left:calc(100% - 40px)}}
 #gate,#booting{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:20px;z-index:5}
 body.locked #gate{display:flex} body.locked .app{display:none}
 body.booting #booting{display:flex} body.booting .app{display:none}
@@ -2707,7 +2729,8 @@ html.side-off body.in-pane .side{display:none}
 </section>
 
 <div id="dlg" class="dlgback" hidden><div class="dlgbox" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h3 id="dlgTitle">Submit exam?</h3><p id="dlgText"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="dlgNo">Keep going</button><button class="btn primary" id="dlgYes">Submit</button></div></div></div>
-<div id="booting"><div class="gatebox"><h2>Business Analyst Interview Preparation</h2><p>Loading your interview studio…</p></div></div>
+<div id="booting"><div class="bootrun"><div class="runr" aria-hidden="true"><div class="rtrack"><span class="rh" style="left:24%"><i>SQL</i></span><span class="rh" style="left:50%"><i>COREP</i></span><span class="rh" style="left:76%"><i>UAT</i></span><span class="rflag"><b>Interview ready</b></span><span class="rman"><span class="rjump"><svg viewBox="0 0 30 44"><circle cx="15" cy="6" r="5" fill="#2a1d3a"/><path d="M11 3.5q4-4 9 0" stroke="#e2551a" stroke-width="2.4" fill="none" stroke-linecap="round"/><line x1="15" y1="11" x2="15" y2="26" stroke="#2a1d3a" stroke-width="4" stroke-linecap="round"/><g class="ar1"><line x1="15" y1="15" x2="22" y2="22" stroke="#2a1d3a" stroke-width="3" stroke-linecap="round"/><rect x="20" y="21" width="8" height="6" rx="1.5" fill="#e2551a"/></g><line x1="15" y1="15" x2="8" y2="21" stroke="#2a1d3a" stroke-width="3" stroke-linecap="round"/><g class="lg1"><line x1="15" y1="26" x2="15" y2="40" stroke="#2a1d3a" stroke-width="3.4" stroke-linecap="round"/></g><g class="lg2"><line x1="15" y1="26" x2="15" y2="40" stroke="#4a3d5c" stroke-width="3.4" stroke-linecap="round"/></g></svg></span></span></div></div><p class="rmsg" id="rmsg"><b>Getting your interview studio ready…</b></p></div></div>
+<script>(function(){var m=["Warming up your AI interviewer…","Loading SQL and COREP questions…","Setting up your practice desk…","Almost there — get ready to shine!"],i=0,t=setInterval(function(){var e=document.getElementById("rmsg");if(!e||!document.body.classList.contains("booting")){clearInterval(t);return;}i=(i+1)%m.length;e.innerHTML="<b>"+m[i]+"</b>";},1700);})();</script>
 <div id="gate"><div class="gatebox">
   <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--accent)"/><rect x="22" y="29" width="20" height="15" rx="3" fill="#fff"/><path d="M26 29v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#fff" stroke-width="3"/></svg>
   <h2>Members only</h2><p id="gateMsg"></p><div id="gateAct" class="row" style="justify-content:center"></div>
@@ -8281,12 +8304,12 @@ claude.use("mcp").then(m=>{ MCP=m; }).catch(()=>{});
 claude.use("downloads").then(d=>{ DL=d; }).catch(()=>{});
 
 /* ---------- Light / dark switch ---------- */
-// The first page and the exam always stay dark; every other page follows the user's choice (default dark).
+// The exam always stays dark (focus mode); every other page follows the user's choice — light by default, matching Kairo.
 let CUR_VIEW="register";
-function themePref(){ try{ return localStorage.getItem("baTheme")==="light"?"light":"dark"; }catch(e){ return "dark"; } }
+function themePref(){ try{ return localStorage.getItem("baTheme")==="dark"?"dark":"light"; }catch(e){ return "light"; } }
 function applyTheme(v){
   if(v) CUR_VIEW=v;
-  const t=(CUR_VIEW==="register"||CUR_VIEW==="exam"||CUR_VIEW==="loggedout")?"dark":themePref();
+  const t=CUR_VIEW==="exam"?"dark":themePref();
   document.documentElement.setAttribute("data-theme",t);
   const lbl=t==="dark"?"Switch to light mode":"Switch to dark mode";
   document.querySelectorAll(".thmbtn").forEach(b=>{ b.setAttribute("aria-label",lbl); b.title=lbl; });

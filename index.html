@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kairo · ARS Learning Academy</title>
+<title>Kairo by ARS Learning Academy · Your BA career co-pilot</title>
+<meta name="description" content="Kairo by ARS Learning Academy — your BA career co-pilot. Find regulatory-reporting BA roles that fit your resume, check the company, practise the interview, get hired.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -553,12 +554,37 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
 .thinkpill.in{opacity:1;transform:translate(-50%,0)}
 .spk{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:currentColor;clip-path:polygon(50% 0,61% 35%,100% 50%,61% 65%,50% 100%,39% 65%,0 50%,39% 35%);animation:spk 1.6s cubic-bezier(.45,0,.55,1) infinite}
 @media(prefers-reduced-motion:reduce){.thinking::before,.spk{animation:none}.thinking::after{animation:none;color:var(--mute);background:none}}
+.tagline{margin:6px 0 10px;font-size:13.5px;font-weight:700;letter-spacing:.01em;color:var(--mute);text-align:center}.tagline b{color:var(--acc2);font-weight:800}
+.brand .bt small{text-transform:none!important;letter-spacing:0!important;font-size:11.5px!important}
+@media(max-width:520px){.tagline{font-size:12px;margin:0 0 2px;line-height:1.5}.tagline span{display:block}.brand .bt small{white-space:nowrap;font-size:10.5px!important}}
+.hero .tagline+h1{margin-top:6px!important}
+.runr{width:min(340px,78vw);margin:14px 0 4px;user-select:none}
+.rtrack{position:relative;height:96px;border-bottom:2px dashed rgba(226,85,26,.35)}
+.rh{position:absolute;bottom:0;width:10px;height:22px;margin-left:-5px;border-radius:3px 3px 0 0;background:linear-gradient(#ff9a4a,#e2551a)}
+.rh i{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:800 10px/1 system-ui,sans-serif;font-style:normal;color:#b5420f;background:#fff3ea;border:1px solid #ffd2b3;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.rflag{position:absolute;right:0;bottom:0;width:4px;height:70px;background:#3b2f4a;border-radius:2px}
+.rflag::before{content:"";position:absolute;left:4px;top:2px;width:30px;height:20px;background:linear-gradient(135deg,#1f9d74,#25c08c);clip-path:polygon(0 0,100% 20%,85% 50%,100% 80%,0 100%);transform-origin:left center;animation:rwave .6s ease-in-out infinite alternate}
+.rflag b{position:absolute;right:-6px;top:-22px;font:800 10.5px/1 system-ui,sans-serif;color:#147a59;white-space:nowrap}
+@keyframes rwave{to{transform:skewY(-6deg) scaleX(.9)}}
+.rman{position:absolute;bottom:1px;left:0;width:30px;height:44px;animation:rrun 3.6s linear infinite}
+.rjump{width:30px;height:44px;animation:rjump 3.6s ease-in-out infinite}
+.rman svg{width:30px;height:44px;overflow:visible}
+.rman .lg1{transform-origin:15px 26px;animation:rleg .28s ease-in-out infinite alternate}
+.rman .lg2{transform-origin:15px 26px;animation:rleg .28s ease-in-out infinite alternate-reverse}
+.rman .ar1{transform-origin:15px 15px;animation:rleg .28s ease-in-out infinite alternate-reverse}
+@keyframes rleg{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@keyframes rrun{0%{left:0}88%{left:calc(100% - 40px)}100%{left:calc(100% - 40px)}}
+@keyframes rjump{0%,14%{transform:none}21%{transform:translateY(-30px) rotate(-8deg)}28%,39%{transform:none}46%{transform:translateY(-30px) rotate(-8deg)}53%,64%{transform:none}71%{transform:translateY(-30px) rotate(-8deg)}78%,88%{transform:none}92%{transform:translateY(-12px)}96%,100%{transform:none}}
+.rmsg{margin:16px 0 0;text-align:center;font:600 14px/1.4 system-ui,sans-serif;color:#6b6178}
+.rmsg b{color:#2a1d3a}
+@media(prefers-reduced-motion:reduce){.rman,.rjump,.rman .lg1,.rman .lg2,.rman .ar1,.rflag::before{animation:none}.rman{left:calc(100% - 40px)}}
+.thinkpill.wide{border-radius:24px;padding:6px 22px 14px;text-align:center}.thinkpill.wide .runr{margin-top:6px}
 </style>
 </head>
 <body>
 <header class="top"><div class="col">
   <div class="row">
-    <button class="brand" id="homeBtn" aria-label="Kairo home — start over"><span class="orb" id="hOrb" style="--s:32px"></span><span class="bt"><b>Kairo</b><small id="liveN">BA job agent</small></span></button>
+    <button class="brand" id="homeBtn" aria-label="Kairo home — start over"><span class="orb" id="hOrb" style="--s:32px"></span><span class="bt"><b>Kairo</b><small id="liveN">by ARS Learning Academy</small></span></button>
     <span class="sp"></span>
     <a class="arslink" id="arsLink" href="/ars" title="ARS Learning Academy: practise BA, SQL and regulatory reporting interview questions"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg><span class="lg">Practise questions</span><span class="sm">Practise</span></a>
     <button class="btn p regtop" id="regTop" type="button" hidden>Register free</button>
@@ -577,6 +603,7 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
       <span class="orb" id="bigOrb"></span>
       <span class="bubble" id="bubble" aria-hidden="true">Hi, I'm Kairo 👋</span>
     </button>
+    <p class="tagline"><span>Your BA career co-pilot —</span> <b>find</b> · <b>check</b> · <b>practise</b> · <b>get hired</b></p>
     <h1 id="heroH"><span id="hiName"></span>Your next<br><em id="roleWord">role</em><span class="caret"></span></h1>
     <p class="lead">Drop your resume. I'll find the roles that truly fit — you just talk.</p>
     <button class="up" id="heroUp"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload resume</button>
@@ -1104,7 +1131,7 @@ function setLiveN() {
   const el = $('#liveN'); if (!el) return;
   const n = [...jobs.values()].filter(j => j.status !== 'closed').length, has = !!(profile.resumeText || (typeof pending !== 'undefined' && pending));
   if (n && has) { el.innerHTML = `<i class="ldot"></i>${n} role${n > 1 ? 's' : ''} live · verified`; el.title = `Checked on the employers' own careers sites${feedInfo.updated ? ' · updated ' + feedInfo.updated : ''}`; el.classList.add('on'); }
-  else { el.textContent = 'BA job agent'; el.title = ''; el.classList.remove('on'); }
+  else { el.textContent = 'by ARS Learning Academy'; el.title = ''; el.classList.remove('on'); }
 }
 const hue = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const avatar = c => `<span class="av" style="--h:${hue(c)}">${esc(String(c || '?').replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?')}</span>`;
@@ -1198,10 +1225,10 @@ async function findMatches(label) {
   turns.push({role:'user', content:label || 'View my matches'});
   busy = true; $('#hOrb').classList.add('busy'); render();
   const wrap = document.createElement('div'); wrap.className = 'm ai q';
-  wrap.innerHTML = '<span class="orb busy"></span><div class="tx"><span class="thinking" data-words="Thinking|Reading your resume|Matching open BA roles|Checking SQL &amp; regulatory fit|Ranking best fit first"></span></div>';
+  wrap.innerHTML = '<span class="orb busy"></span><div class="tx"><span class="thinking" data-words="Thinking|Reading your resume|Matching open BA roles|Checking SQL &amp; regulatory fit|Ranking best fit first"></span><div class="runr" aria-hidden="true"><div class="rtrack"><span class="rh" style="left:24%"><i>Skills</i></span><span class="rh" style="left:50%"><i>SQL</i></span><span class="rh" style="left:76%"><i>Regulatory</i></span><span class="rflag"><b>Best fit</b></span><span class="rman"><span class="rjump"><svg viewBox="0 0 30 44"><circle cx="15" cy="6" r="5" fill="#2a1d3a"/><path d="M11 3.5q4-4 9 0" stroke="#e2551a" stroke-width="2.4" fill="none" stroke-linecap="round"/><line x1="15" y1="11" x2="15" y2="26" stroke="#2a1d3a" stroke-width="4" stroke-linecap="round"/><g class="ar1"><line x1="15" y1="15" x2="22" y2="22" stroke="#2a1d3a" stroke-width="3" stroke-linecap="round"/><rect x="20" y="21" width="8" height="6" rx="1.5" fill="#e2551a"/></g><line x1="15" y1="15" x2="8" y2="21" stroke="#2a1d3a" stroke-width="3" stroke-linecap="round"/><g class="lg1"><line x1="15" y1="26" x2="15" y2="40" stroke="#2a1d3a" stroke-width="3.4" stroke-linecap="round"/></g><g class="lg2"><line x1="15" y1="26" x2="15" y2="40" stroke="#4a3d5c" stroke-width="3.4" stroke-linecap="round"/></g></svg></span></span></div></div></div>';
   $('#stream').append(wrap); window.scrollTo({top:document.documentElement.scrollHeight, behavior:'smooth'});
   if (!jobs.size) await loadFeed();
-  await new Promise(r => setTimeout(r, 900));
+  await new Promise(r => setTimeout(r, 2400));
   const thr = profile.prefs.threshold || 80, scored = [];
   for (const j of jobs.values()) { if (j.status === 'closed') continue; const s = scoreJob(j); scored.push({j, s}); }
   scored.sort((a, b) => b.s.match - a.s.match);
@@ -1568,6 +1595,9 @@ function fieldFromText(x) {
 /* ---------- Kairo helper: understands questions about the app; free Gemini when available, built-in guide otherwise ---------- */
 const isQuestion = t => /\?\s*$/.test(t) || /^(how|what|why|where|when|which|who|whom|can|could|is|are|do|does|did|will|would|should|help|explain|tell me|show me|i (can'?t|cannot|don'?t|am unable)|kya|kaise|kaha|kahan|kyu|kyon|kab|mujhe|batao)\b/i.test(String(t).trim());
 const KB = [
+  {k:/(company|employer|organi[sz]ation|barclays|exl|regnology).{0,30}(good|review|rating|culture|work.?life|worth|join)|(good|worth).{0,20}(company|place to work)|glassdoor|ambitionbox|work.?life balance/, a:"Every role card shows an employee-rating chip, like “★ 3.9 · Positive”. Tap Details on a role and you’ll see “Is this a good place to work?” — Glassdoor and AmbitionBox ratings, scores for work-life balance, promotions, culture and pay, plus what employees like and what they’d change.", act:'show_matches'},
+  {k:/(no|don.?t have|without|make|build|create|write).{0,15}(resume|cv)|resume (builder|maker)/, a:"No problem — tap “No resume yet? Build one with AI” under the orange Upload button. I’ve listed five well-reviewed AI resume builders and why each is good; make your resume there, then come back and upload it.", act:'resume_builders'},
+  {k:/delete (my )?(account|data|profile)|remove my (account|data)|close my account/, a:"Tap your initials badge at the top right, then “Delete my account & data”. Tick the box and tap “Delete for good” — it removes everything in Kairo and ARS and can’t be undone.", act:'delete_account'},
   {k:/upload|resume|cv|file|attach|load/, a:"Tap the orange “Upload resume” button under the headline — your phone or computer’s file picker opens. Pick your resume as a PDF or Word file and I’ll read it straight away.", act:'upload'},
   {k:/regist|sign ?up|create.*account|new account|join/, a:"Upload your resume first, then tap “Register free to unlock”. The form is pre-filled from your resume — just set a 4-digit PIN, add your experience, tick the consent box and tap “Register & see my matches”.", act:'register'},
   {k:/sign ?in|log ?in|login|already registered/, a:"Tap “Sign in” at the top right, enter your WhatsApp number and your 4-digit PIN.", act:'signin'},
@@ -1591,7 +1621,7 @@ const KB = [
   {k:/(open|show|view|details?).*(option|role|job|match)|(option|role) (one|two|three|\d)/, a:"Once your matches are ready, just say “open role 1”, “apply to role 2” or “save the third one” and I’ll do it. Let’s find your matches first.", act:'show_matches'},
   {k:/recruiter|hiring (team|manager)|\bhr\b|linked ?in|contact (person|details)|referral|reach out|connect with/, a:"Open a role’s Details on the Matches page and scroll to “Message the hiring team”. Tap “Copy message” for a ready note, then “Find recruiters on LinkedIn” — it opens a LinkedIn search for that company’s recruiters, where you can send it. Kairo doesn’t store personal recruiter contacts.", act:'show_matches'},
   {k:/(quick|those|the|your) questions|which questions|what questions|why .*(ask|need)|\bskip\b/, a:"I ask up to 9 quick questions — role, cities, package, SQL level, databases, regulatory areas, work mode, notice period and match level. Tap an option or just say it; say “skip” to move on."},
-  {k:/privacy|private|data|safe|secure|who can see|delete/, a:"Your resume and answers are visible only to you. The admin sees anonymous usage counts only, and your data is deleted 10 days after you register — you can register again any time."},
+  {k:/privacy|private|data|safe|secure|who can see/, a:"Your resume and answers are visible only to you. The admin sees anonymous usage counts only, and your data is deleted 10 days after you register — you can register again any time."},
   {k:/free|cost|price|pay|charge|fees/, a:"Kairo and ARS are free to use."},
   {k:/why.*(citi|bny|hsbc|company|not see|missing)|only \d+ (roles|jobs)|few (roles|jobs)|more (roles|jobs)/, a:"I only show roles with a verified link to the employer’s own listing, so Apply always lands on the real vacancy. The list is refreshed regularly as new verified roles appear."},
   {k:/email|welcome|message/, a:"After you register, a welcome email goes to the address you registered with."},
@@ -1624,7 +1654,9 @@ const ACT = {
   voice_off:{label:'Turn voice off', run:() => setVoice(false), at:() => '#ttsBtn'},
   menu:{label:'Open menu', run:() => $('#menuBtn').click(), at:() => '#menuBtn', ok:() => !guest},
   sign_out:{label:'Log out', run:() => signOut(), at:() => '#navOut', ok:() => !guest},
-  feedback:{label:'Give feedback', run:() => openFeedback(), ok:() => !guest}
+  feedback:{label:'Give feedback', run:() => openFeedback(), ok:() => !guest},
+  resume_builders:{label:'Build a resume with AI', run:() => openBuilders(), at:() => '#noRes'},
+  delete_account:{label:'Delete my account', run:() => askDeleteMe(), ok:() => !guest}
 };
 function pointAt(sel) {
   const el = sel && document.querySelector(sel); if (!el || el.hidden || !el.getBoundingClientRect().width) return;
@@ -2093,7 +2125,7 @@ $('#mpBack').onclick = () => closeMatchesPage();
 $('#navHome').onclick = $('#mpHome').onclick = () => { closeMatchesPage(); askStartOver(true); };
 $('#navOut').onclick = $('#mpOut').onclick = () => signOut();
 document.addEventListener('click', e => { if (e.target.closest('[data-askbot]')) openAsk(true); if (e.target.closest('#noRes')) openBuilders();
-  const a = e.target.closest('a[href^="/ars"]'); if (a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && a.target !== '_blank') thinkStart('Opening ARS practice|Loading your interviewer');
+  const a = e.target.closest('a[href^="/ars"]'); if (a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && a.target !== '_blank') { const d = thinkStart('Opening ARS practice|Loading your interviewer'); const p = document.querySelector('.thinkpill:last-of-type'); if (p) { p.classList.add('wide'); p.insertAdjacentHTML('beforeend', `<div class="runr" aria-hidden="true"><div class="rtrack"><span class="rh" style="left:24%"><i>SQL</i></span><span class="rh" style="left:50%"><i>COREP</i></span><span class="rh" style="left:76%"><i>UAT</i></span><span class="rflag"><b>Interview ready</b></span><span class="rman"><span class="rjump"><svg viewBox="0 0 30 44"><circle cx="15" cy="6" r="5" fill="#2a1d3a"/><path d="M11 3.5q4-4 9 0" stroke="#e2551a" stroke-width="2.4" fill="none" stroke-linecap="round"/><line x1="15" y1="11" x2="15" y2="26" stroke="#2a1d3a" stroke-width="4" stroke-linecap="round"/><g class="ar1"><line x1="15" y1="15" x2="22" y2="22" stroke="#2a1d3a" stroke-width="3" stroke-linecap="round"/><rect x="20" y="21" width="8" height="6" rx="1.5" fill="#e2551a"/></g><line x1="15" y1="15" x2="8" y2="21" stroke="#2a1d3a" stroke-width="3" stroke-linecap="round"/><g class="lg1"><line x1="15" y1="26" x2="15" y2="40" stroke="#2a1d3a" stroke-width="3.4" stroke-linecap="round"/></g><g class="lg2"><line x1="15" y1="26" x2="15" y2="40" stroke="#4a3d5c" stroke-width="3.4" stroke-linecap="round"/></g></svg></span></span></div></div>`); } }
 });
 addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.thinkpill').forEach(x => x.remove()); });
 (() => {                                           // always-visible "Tap to talk": tap to start, tap again when done
