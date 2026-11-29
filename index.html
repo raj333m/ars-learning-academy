@@ -1646,7 +1646,7 @@ const agentReady = fetch('/api/agent').then(r => r.json()).then(j => Object.assi
 function agentCtx() {
   const g = typeof guest !== 'undefined' && guest, mp = $('#mpage') && !$('#mpage').hidden;
   const q = mode === 'gaps' && gapQueue[gapIdx] ? gapQueue[gapIdx].question : '';
-  return {screen:g ? (pending ? 'first page, resume teaser shown, not registered' : 'first page, not signed in') : mp ? 'matches page' : q ? `answering quick questions; current question: ${q}` : (profile.resumeText ? 'chat after resume upload' : 'first page, signed in'), signedIn:!g, hasResume:!!(profile.resumeText || pending), matches:[...matches.values()].filter(m => jobOf(m)).length, firstName:(myName || '').split(' ')[0], roles:rankedOpen().slice(0, 8).map((m, i) => `${i + 1}. ${jobOf(m).company} — ${jobOf(m).title} (${m.match}%)`)};
+  return {screen:g ? (pending ? 'first page, resume teaser shown, not registered' : 'first page, not signed in') : mp ? 'matches page' : q ? `answering quick questions; current question: ${q}` : (profile.resumeText ? 'chat after resume upload' : 'first page, signed in'), signedIn:!g, hasResume:!!(profile.resumeText || pending), matches:[...matches.values()].filter(m => jobOf(m)).length, roles:rankedOpen().slice(0, 8).map((m, i) => `${i + 1}. ${jobOf(m).company} — ${jobOf(m).title} (${m.match}%)`)};
 }
 const ACT = {
   upload:{label:'Upload my resume', run:() => $('#file').click(), at:() => (typeof guest !== 'undefined' && guest) || !profile.resumeText ? '#heroUp' : '#attBtn'},
@@ -1731,7 +1731,7 @@ async function askAgent(q, where) {
 const agentActs = {};
 function openAsk(listen) {
   const sug = (typeof guest !== 'undefined' && guest) ? ['How do I upload my resume?', 'Is Kairo free?', 'How do I register?', 'What is ARS?'] : ['How is my match % calculated?', 'What are gaps?', 'How do I apply?', 'How do I sign out?'];
-  openSheet(`<div class="askh"><span class="orb" style="--s:40px"></span><div><h2 style="margin:0">Ask Kairo</h2><p class="sub" style="margin:2px 0 0">Anything about Kairo or ARS — in your own words.</p></div></div>
+  openSheet(`<div class="askh"><span class="orb" style="--s:40px"></span><div><h2 style="margin:0">Ask Kairo</h2><p class="sub" style="margin:2px 0 0">Anything about Kairo or ARS — in your own words. AI helper: please don't type personal details.</p></div></div>
     <div class="asklog" id="askLog"></div>
     <div class="chips asksug">${sug.map(x => `<button type="button" class="opt" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <p class="askstate" id="askState" hidden><span class="rec"></span>Listening — tap the mic when you're done</p>
