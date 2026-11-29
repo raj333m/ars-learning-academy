@@ -2,7 +2,7 @@
 // registering binds a number + PIN to that id; signing in on another device returns the same id.
 import { json, fail, sign, session, digits, ADMIN_PHONES, newId, pinHash, newSalt, safeEq } from '../lib/core.js';
 import { getDoc, setDoc, delDoc } from '../lib/store.js';
-import { wipeUser } from '../lib/sheet.js';
+import { wipeUser, syncSheet } from '../lib/sheet.js';
 
 const tokenFor = (uid, phoneDigits, reg) => sign({ uid, adm: !!(phoneDigits && ADMIN_PHONES.includes(phoneDigits)), reg: !!reg, iat: Date.now() });
 const okPin = p => /^\d{4}$/.test(String(p || ''));
@@ -81,6 +81,7 @@ export async function POST(request) {
     await delDoc('feedback/' + s.uid); await delDoc('sys/welcome/' + s.uid);
     if (me && me.phone) await delDoc('auth/phones/' + me.phone);
     await delDoc('auth/users/' + s.uid);
+    try { await syncSheet('Account deleted', true); } catch {}   // drop their rows from the Google Sheet now
     return json({ ok: true });
   }
 
