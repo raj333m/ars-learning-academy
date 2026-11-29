@@ -126,7 +126,18 @@ async function welcome(s, request) {
   return json({ ok: true });
 }
 
-export async function GET() { return json({ ai: !!KEY, mail: !!(MAIL_USER && MAIL_PASS), wa: WA }); }
+export async function GET(request) {
+  const q = new URL(request.url).searchParams;
+  if (q.get('test') && KEY) {   // health check: one tiny question, capped per day
+    const day = new Date().toISOString().slice(0, 10), rk = `sys/rate/agent-ping-${day}`, used = ((await getDoc(rk)) || {}).n || 0;
+    if (used >= 30) return json({ ok: false, error: 'ping limit' });
+    await setDoc(rk, { n: used + 1 });
+    const t0 = Date.now();
+    try { const out = await gemini(String(q.get('q') || 'can you please open option one for me for details').slice(0, 200), { screen: 'matches page', signedIn: true, roles: ['1. EXL — Senior Manager BA (97%)', '2. Regnology — Business Analyst (85%)'] }, []); return json({ ok: true, ms: Date.now() - t0, ...out }); }
+    catch (e) { return json({ ok: false, ms: Date.now() - t0, error: String(e.message || e).slice(0, 200) }); }
+  }
+  return json({ ai: !!KEY, mail: !!(MAIL_USER && MAIL_PASS), wa: WA });
+}
 
 export async function POST(request) {
   const s = session(request); if (!s) return fail(401, 'no_session');
