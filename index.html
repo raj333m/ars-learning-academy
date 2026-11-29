@@ -77,7 +77,7 @@ a{color:var(--acc2)}
 .scanning span{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mute);opacity:.35;transition:opacity .3s}
 .scanning span.on{opacity:1;color:var(--ink)}
 .scanning span.ok .ic{color:var(--good)}
-.thinking{display:inline-flex;gap:5px;padding-top:12px}.thinking i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dot 1.2s infinite}.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}
+
 @keyframes dot{40%{transform:translateY(-5px);opacity:.5}}
 .stline{display:block;font-size:13px;color:var(--mute);margin-top:6px;font-weight:600}
 /* card base */
@@ -542,6 +542,17 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
 .crnote{font-size:11.5px;color:var(--mute);margin:12px 0 6px;line-height:1.45}
 .crlinks{display:flex;gap:8px;flex-wrap:wrap}.crlinks a{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none}.crlinks a:hover{border-color:var(--acc)}
 @media(max-width:520px){.crpc{grid-template-columns:1fr}}
+.thinking{display:inline-flex;align-items:center;gap:9px;padding-top:10px;min-height:22px}
+.thinking::before{content:"";flex:none;width:16px;height:16px;background:linear-gradient(135deg,#ff9a4a,#e2551a);clip-path:polygon(50% 0,61% 35%,100% 50%,61% 65%,50% 100%,39% 65%,0 50%,39% 35%);animation:spk 1.6s cubic-bezier(.45,0,.55,1) infinite}
+.thinking::after{content:attr(data-w) "…";font-size:14px;font-weight:600;letter-spacing:.005em;background:linear-gradient(90deg,var(--mute) 0%,var(--mute) 35%,var(--ink) 50%,var(--mute) 65%,var(--mute) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.8s linear infinite}
+.thinking.swap::after{animation:shim 1.8s linear infinite,wfade .35s ease}
+@keyframes spk{0%{transform:rotate(0) scale(.85)}50%{transform:rotate(90deg) scale(1.15)}100%{transform:rotate(180deg) scale(.85)}}
+@keyframes shim{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes wfade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.thinkpill{white-space:nowrap;max-width:calc(100vw - 24px);position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));z-index:60;transform:translate(-50%,-10px);opacity:0;transition:opacity .2s,transform .2s;padding:4px 18px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 16px 36px -18px rgba(30,15,40,.5);pointer-events:none}
+.thinkpill.in{opacity:1;transform:translate(-50%,0)}
+.spk{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:currentColor;clip-path:polygon(50% 0,61% 35%,100% 50%,61% 65%,50% 100%,39% 65%,0 50%,39% 35%);animation:spk 1.6s cubic-bezier(.45,0,.55,1) infinite}
+@media(prefers-reduced-motion:reduce){.thinking::before,.spk{animation:none}.thinking::after{animation:none;color:var(--mute);background:none}}
 </style>
 </head>
 <body>
@@ -902,7 +913,7 @@ function defaultOpts() {
 }
 function renderOpts() {
   const box = $('#opts'); $('#qmeta').hidden = true;
-  if (busy) { box.innerHTML = ''; $('#mid').textContent = 'Kairo is working…'; return; }
+  if (busy) { box.innerHTML = ''; $('#mid').innerHTML = '<span class="thinking" data-words="Thinking|Working on it"></span>'; return; }
   let o;
   if (mode === 'gaps' && gapQueue[gapIdx]) {
     const g = gapQueue[gapIdx];
@@ -948,6 +959,23 @@ function answer(t) {
 }
 
 /* ---------- step 1+2: resume intake and assessment ---------- */
+/* ---------- "thinking": a spark + shimmering status words, like Claude's — used wherever Kairo is working ---------- */
+const minWait = (p, ms) => Promise.all([p, new Promise(r => setTimeout(r, ms))]).then(v => v[0]);
+function thinkStart(words) {
+  const el = document.createElement('div'); el.className = 'thinkpill'; el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="thinking" data-words="${esc(words || 'Thinking')}"></span>`; document.body.append(el);
+  requestAnimationFrame(() => el.classList.add('in')); thinkTick();
+  let gone = false; return () => { if (gone) return; gone = true; el.classList.remove('in'); setTimeout(() => el.remove(), 250); };
+}
+function thinkTick() {
+  const now = Date.now();
+  for (const el of document.querySelectorAll('.thinking')) {
+    const ws = (el.dataset.words || 'Thinking').split('|');
+    if (!el.dataset.w) { el.dataset.w = ws[0]; el.dataset.i = 0; el.dataset.t = now; continue; }
+    if (ws.length > 1 && now - Number(el.dataset.t) > 1900) { const i = (Number(el.dataset.i) + 1) % ws.length; el.dataset.i = i; el.dataset.t = now; el.dataset.w = ws[i]; el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+  }
+}
+setInterval(thinkTick, 250);
 async function readFile(f) {
   const n = f.name.toLowerCase();
   if (n.endsWith('.pdf')) { const pdf = await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()), isEvalSupported:false}).promise; let out = ''; for (let i = 1; i <= Math.min(pdf.numPages, 12); i++) { const tc = await (await pdf.getPage(i)).getTextContent(); for (const it of tc.items) out += it.str + (it.hasEOL ? '\n' : ' '); out += '\n'; } return out; }
@@ -955,12 +983,13 @@ async function readFile(f) {
   return await f.text();
 }
 async function takeResume(f) {
+  const done = thinkStart('Reading your resume|Pulling out your skills|Spotting Teradata, Oracle and SQL');
   try {
-    const t = (await readFile(f)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    const t = (await minWait(readFile(f), 900)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); done();
     if (t.length < 150) return toast('I couldn\'t read text in that file — try a PDF or Word version.');
     profile.resumeText = t.slice(0, 40000); profile.fileName = f.name; mode = 'chat'; track({stage:Math.max(usage.stage || 0, 1)}, {resumeUploads:1});
     turns.push({role:'file', name:f.name}); render(); speak('Got it. Reading your resume now.'); await persistProfile(); assess();
-  } catch { toast('I couldn\'t open that file.'); }
+  } catch { done(); toast('I couldn\'t open that file.'); }
 }
 $('#file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) takeResume(f); };
 for (const id of ['#heroUp', '#attBtn']) $(id).onclick = () => $('#file').click();
@@ -1169,7 +1198,7 @@ async function findMatches(label) {
   turns.push({role:'user', content:label || 'View my matches'});
   busy = true; $('#hOrb').classList.add('busy'); render();
   const wrap = document.createElement('div'); wrap.className = 'm ai q';
-  wrap.innerHTML = '<span class="orb busy"></span><div class="tx"><span class="thinking"><i></i><i></i><i></i></span><span class="stline">Matching open BA roles to your resume…</span></div>';
+  wrap.innerHTML = '<span class="orb busy"></span><div class="tx"><span class="thinking" data-words="Thinking|Reading your resume|Matching open BA roles|Checking SQL &amp; regulatory fit|Ranking best fit first"></span></div>';
   $('#stream').append(wrap); window.scrollTo({top:document.documentElement.scrollHeight, behavior:'smooth'});
   if (!jobs.size) await loadFeed();
   await new Promise(r => setTimeout(r, 900));
@@ -1302,7 +1331,7 @@ async function deliver(filename, data) {
 }
 async function exportXlsx(btn) {
   const rows = exportRows(); if (!rows.length) return toast('No matches to export yet.');
-  btn.disabled = true;
+  btn.disabled = true; const done = thinkStart('Building your Excel|Adding every role|Almost ready');
   try {
     await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
     const head = ['#', 'Fit %', 'Company', 'Role', 'Location', 'Work mode', 'Experience', 'Posted / checked', 'Your status', 'Skills you have', 'Brush up on', 'Practise on ARS', 'Job listing'];
@@ -1315,11 +1344,11 @@ async function exportXlsx(btn) {
     track({}, {exportsXlsx:1});
     await deliver(`Kairo-matches-${today()}.xlsx`, XLSX.write(wb, {type:'array', bookType:'xlsx'}));
   } catch { toast('Couldn\'t build the Excel file.'); }
-  btn.disabled = false;
+  done(); btn.disabled = false;
 }
 async function exportPdf(btn) {
   const rows = exportRows(); if (!rows.length) return toast('No matches to export yet.');
-  btn.disabled = true;
+  btn.disabled = true; const done = thinkStart('Building your PDF|Laying out your matches|Almost ready');
   try {
     await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
@@ -1338,7 +1367,7 @@ async function exportPdf(btn) {
     track({}, {exportsPdf:1});
     await deliver(`Kairo-matches-${today()}.pdf`, doc.output('arraybuffer'));
   } catch { toast('Couldn\'t build the PDF.'); }
-  btn.disabled = false;
+  done(); btn.disabled = false;
 }
 
 /* ---------- sheets ---------- */
@@ -1406,7 +1435,9 @@ function fromResume(t) {
 }
 async function guestResume(f) {
   let t = '';
-  try { t = (await readFile(f)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); } catch { return toast('I couldn\'t open that file.'); }
+  const done = thinkStart('Reading your resume|Pulling out your skills|Finding roles that fit');
+  try { t = (await minWait(readFile(f), 900)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); } catch { done(); return toast('I couldn\'t open that file.'); }
+  done();
   if (t.length < 150) return toast('I couldn\'t read text in that file — try a PDF or Word version.');
   pending = {text:t.slice(0, 40000), fileName:f.name}; setTimeout(setLiveN, 0);
   try { sessionStorage.setItem('kairoPending', JSON.stringify(pending)); } catch {}
@@ -1452,7 +1483,7 @@ function openAuth(tab) {
   const rf = $('#regF'), sf = $('#inF');
   if (pre.cc) rf.cc.value = sf.cc.value = pre.cc;
   $('#sheetBody').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; for (const x of document.querySelectorAll('[data-tab]')) x.setAttribute('aria-pressed', x === b); rf.hidden = b.dataset.tab !== 'reg'; sf.hidden = b.dataset.tab !== 'in'; };
-  const busyBtn = (f, on, txt) => { const b = f.querySelector('button[type=submit]'); b.disabled = on; if (txt) b.textContent = txt; };
+  const busyBtn = (f, on, txt) => { const b = f.querySelector('button[type=submit]'); b.disabled = on; if (txt) { if (on && !/welcome/i.test(txt)) b.innerHTML = `<span class="spk"></span>${esc(txt)}`; else b.textContent = txt; } };
   rf.onsubmit = async e => {
     e.preventDefault(); const f = rf, err = $('#regE'); err.textContent = '';
     const bad = (k, m) => { err.textContent = m; f[k].focus(); };
@@ -1622,7 +1653,7 @@ async function askAgent(q, where) {
   const kb = kbAnswer(q); let out = null;
   const rc = parseRoleCmd(q);
   const box0 = where !== 'chat' && $('#askLog');
-  if (box0) { box0.insertAdjacentHTML('beforeend', `<div class="aq">${esc(q)}</div><div class="aa pending"><span class="orb busy" style="--s:22px"></span><div><p class="thinking"><i></i><i></i><i></i></p></div></div>`); box0.scrollTop = box0.scrollHeight; }
+  if (box0) { box0.insertAdjacentHTML('beforeend', `<div class="aq">${esc(q)}</div><div class="aa pending"><span class="orb busy" style="--s:22px"></span><div><p class="thinking" data-words="Thinking|Understanding your question|Working out the answer"></p></div></div>`); box0.scrollTop = box0.scrollHeight; }
   if (where === 'chat') { turns.push({role:'user', content:q}); busy = true; $('#hOrb').classList.add('busy'); render(); }
   if (rc) { const m = rankedOpen()[rc.n - 1], j = jobOf(m); out = {reply:rc.action === 'apply_role' ? `Opening the ${j.company} listing for “${j.title}”. Apply there — I’ll ask when you’re back.` : rc.action === 'save_role' ? `Saved role ${rc.n}: ${j.company} — ${j.title}.` : `Here are the details for role ${rc.n}: ${j.company} — ${j.title} (${m.match}% fit).`, action:rc.action, n:rc.n}; }
   else if (AGENT.ai) {
@@ -1836,7 +1867,7 @@ function openFeedback() {
   }
   async function sendIt() {
     if (!ans.rating && !ans.text.trim() && !ans.likedText.trim()) { const e = $('#fbErr'); e.hidden = false; e.textContent = 'Please pick a face or write a few words first.'; return; }
-    const btn = $('#fbNext'); btn.disabled = true; btn.textContent = 'Sending…';
+    const btn = $('#fbNext'); btn.disabled = true; btn.innerHTML = '<span class="spk"></span>Sending…';
     const item = {at:Date.now(), module:'Kairo', from:'Kairo', rating:ans.rating, used:ans.used.slice(0, 10), liked:ans.liked.slice(0, 10), likedText:ans.likedText.trim().slice(0, 2000), kind:ans.kind, where:ans.where, text:ans.text.trim().slice(0, 2000), nps:ans.nps, name:myName || '', email:ans.contact ? (myEmail || '') : '', contact:!!(ans.contact && myEmail)};
     try {
       const ref = db.doc('feedback/' + uid), g = await ref.get(), items = ((g.exists && g.data()) || {}).items || [];
@@ -2046,7 +2077,10 @@ $('#ttsBtn').onclick = () => setVoice(!voiceOn);
 $('#mpBack').onclick = () => closeMatchesPage();
 $('#navHome').onclick = $('#mpHome').onclick = () => { closeMatchesPage(); askStartOver(true); };
 $('#navOut').onclick = $('#mpOut').onclick = () => signOut();
-document.addEventListener('click', e => { if (e.target.closest('[data-askbot]')) openAsk(true); if (e.target.closest('#noRes')) openBuilders(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-askbot]')) openAsk(true); if (e.target.closest('#noRes')) openBuilders();
+  const a = e.target.closest('a[href^="/ars"]'); if (a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && a.target !== '_blank') thinkStart('Opening ARS practice|Loading your interviewer');
+});
+addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.thinkpill').forEach(x => x.remove()); });
 (() => {                                           // always-visible "Tap to talk": tap to start, tap again when done
   const SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
   const wrap = $('#talk'), bub = $('#talkBub');
@@ -2072,7 +2106,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-askbot]'))
       if (blocked) return show('<p>Your microphone is blocked for this site. Allow it from the 🔒 icon in the address bar — or tap the keyboard to type.</p>');
       const t = (heardNow || fin).trim();
       if (!t) return show('<p>I didn’t hear anything. Tap the drone and try again.</p>');
-      show(`<span class="you">You said</span><p><b>${esc(t)}</b></p><p class="thinking"><i></i><i></i><i></i></p>`, true);
+      show(`<span class="you">You said</span><p><b>${esc(t)}</b></p><p class="thinking" data-words="Thinking|Understanding what you said|Getting it done"></p>`, true);
       askAgent(t, 'talk');
     };
     timer = setInterval(() => { if (Date.now() - last > 10000) finish(); }, 500);   // safety: 10 s of silence
@@ -2110,8 +2144,19 @@ document.addEventListener('click', e => { if (e.target.closest('[data-askbot]'))
   }
   requestAnimationFrame(frame);
   let greeted0 = false; try { greeted0 = !!sessionStorage.getItem('kairoDroneHi'); } catch {}
+  // greeting: shown above the drone and spoken by Kairo's voice (Indian-English female, as elsewhere in the app).
+  // Browsers only allow speech after the visitor's first tap/key, so if it's blocked we say it on their first interaction.
+  const partOfDay = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
+  function sayHi(text) {
+    if (!voiceOn || !tts) return;
+    let ok = false; const t0 = Date.now();
+    const later = ev => { if (ev && ev.target && ev.target.closest && ev.target.closest('#talk, #startBtn')) return off(); off(); if (voiceOn && !rec) tts.speak(text, {rate:1.02}).catch(() => {}); };
+    const off = () => { removeEventListener('pointerdown', later, true); removeEventListener('keydown', later, true); };
+    tts.speak(text, {rate:1.02}).then(() => { ok = true; }).catch(() => { if (!ok && Date.now() - t0 < 1500) { addEventListener('pointerdown', later, true); addEventListener('keydown', later, true); setTimeout(off, 60000); } });
+  }
   if (!greeted0) setTimeout(() => { if (hiddenNow() || rec) return; try { sessionStorage.setItem('kairoDroneHi', '1'); } catch {} const nm = (myName || '').split(' ')[0];
-    show(`<p><b>Hi ${nm ? esc(nm) : 'there'}! 👋</b> Thanks for visiting Kairo. How can I help you today?</p><p style="margin-top:6px;font-size:13px;color:var(--mute)">Tap me and talk — tap again when you’re done.</p>`); clearTimeout(hideT); hideT = setTimeout(() => { bub.hidden = true; }, 7000); }, 1800);
+    show(`<p><b>${partOfDay()}${nm ? ', ' + esc(nm) : ''}! 👋</b> Thanks for visiting Kairo. How are you doing today, and how can I help you?</p><p style="margin-top:6px;font-size:13px;color:var(--mute)">Tap me and talk — tap again when you’re done.</p>`); clearTimeout(hideT); hideT = setTimeout(() => { bub.hidden = true; }, 9000);
+    sayHi(`${partOfDay()}${nm ? ', ' + nm : ''}! I'm Kairo. Thanks for visiting. How are you doing today, and how can I help you?`); }, 1800);
 })();
 document.addEventListener('click', e => { const d = document.querySelector('.dl[open]'); if (d && (!d.contains(e.target) || e.target.closest('.dlm button'))) d.open = false; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !$('#mpage').hidden && !$('#sheet').classList.contains('on')) closeMatchesPage(); });
