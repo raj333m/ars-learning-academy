@@ -2,6 +2,7 @@
 // registering binds a number + PIN to that id; signing in on another device returns the same id.
 import { json, fail, sign, session, digits, ADMIN_PHONES, newId, pinHash, newSalt, safeEq } from '../lib/core.js';
 import { getDoc, setDoc, delDoc } from '../lib/store.js';
+import { wipeUser } from '../lib/sheet.js';
 
 const tokenFor = (uid, phoneDigits, reg) => sign({ uid, adm: !!(phoneDigits && ADMIN_PHONES.includes(phoneDigits)), reg: !!reg, iat: Date.now() });
 const okPin = p => /^\d{4}$/.test(String(p || ''));
@@ -12,6 +13,7 @@ export async function GET(request) {
   const a = new URL(request.url).searchParams.get('a');
   if (a === 'me') {
     const s = session(request); if (!s) return fail(401, 'no_session');
+    if (s.reg && !(await getDoc('auth/users/' + s.uid))) return fail(401, 'account_gone');   // deleted account: its old tokens sign out
     return json({ uid: s.uid, admin: !!s.adm, reg: !!s.reg });
   }
   return fail(400, 'bad_request');
@@ -69,6 +71,17 @@ export async function POST(request) {
       return fail(401, left ? 'bad_pin' : 'locked', left ? `That PIN doesn't match. ${left} ${left === 1 ? 'try' : 'tries'} left.` : 'Too many wrong PINs. Try again in 15 minutes.');
     } else if (rec.fails) { rec.fails = 0; await setDoc(key, rec); }
     return json({ uid: rec.uid, admin: ADMIN_PHONES.includes(d), reg: true, token: tokenFor(rec.uid, d, true) });
+  }
+
+  if (a === 'deleteme') {               // the signed-in person deletes their own account and every record (Kairo + ARS), feedback included
+    if (!s || !s.reg) return fail(401, 'no_session');
+    if (s.adm) return fail(403, 'owner_account', 'The owner account cannot be deleted here.');
+    const me = await getDoc('auth/users/' + s.uid);
+    await wipeUser(s.uid);
+    await delDoc('feedback/' + s.uid); await delDoc('sys/welcome/' + s.uid);
+    if (me && me.phone) await delDoc('auth/phones/' + me.phone);
+    await delDoc('auth/users/' + s.uid);
+    return json({ ok: true });
   }
 
   if (a === 'resetpin') {                  // admin only: lets a candidate who forgot their PIN choose a new one

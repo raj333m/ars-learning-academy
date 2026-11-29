@@ -636,7 +636,7 @@ body:not(.chat-on) main,.mpage{padding-bottom:calc(110px + env(safe-area-inset-b
   let session = null;
   async function ensure() {
     if (session) return session;
-    if (tok()) { try { session = await api("auth?a=me"); } catch (e) { session = { uid: null, reg: false }; } }
+    if (tok()) { try { session = await api("auth?a=me"); } catch (e) { if (e.status === 401) { try { localStorage.removeItem(TK); } catch (x) {} } session = { uid: null, reg: false }; } }
     else session = { uid: null, reg: false };
     window.__arsSession = session; return session;
   }
@@ -1380,6 +1380,7 @@ $('#menuBtn').onclick = () => {
   openSheet(`<h2>${esc(myName || 'Kairo')}</h2><p class="sub">${esc(sc ? [sc.headline, p.roles.slice(0, 2).join(', ')].filter(Boolean).join(' · ') : 'Upload your resume to begin')}</p>
   <div class="menu">
     <button class="mi" data-go="fb"><span class="ico">${I.star}</span><div><b>Feedback</b><small>Tell us what to improve</small></div></button>
+    <button class="mi" data-go="delme"><span class="ico">🗑️</span><div><b>Delete my account &amp; data</b><small>Removes your profile, resume, matches and practice — for good</small></div></button>
   </div>
   ${isOwner ? `<div class="lbl">Owner</div><p class="note" id="ownStats">Loading…</p><div class="row"><button class="btn p" data-go="insights">Insights</button></div>` : ''}
   <p class="note" style="margin-top:18px">🔒 Your resume and answers are visible only to you. We count app usage (no personal details) to improve Kairo, and never share your data.</p>
@@ -1391,6 +1392,7 @@ $('#menuBtn').onclick = () => {
     const f = e.target.closest('[data-f]'); if (f) { profile.fields = [...document.querySelectorAll('[data-f]:checked')].map(x => Number(x.dataset.f)); persistProfile(); return; }
     const g = e.target.closest('[data-go]'); if (!g) return; const k = g.dataset.go;
     if (k === 'short') { closeSheet(); return openMatchesPage(); }
+    if (k === 'delme') return askDeleteMe();
     if (k === 'fb') return openFeedback();
     if (k === 'insights') return openInsights();
     if (k === 'export') return openSheet(`<h2>Export your matches</h2><p class="sub">${[...matches.values()].filter(m => jobOf(m) && m.status !== 'Not interested').length} roles, with the fields you chose.</p><div class="menu"><button class="mi" data-a="xlsx"><span class="ico">${I.xls}</span><div><b>Excel workbook</b><small>Every field, filterable</small></div></button><button class="mi" data-a="pdf"><span class="ico">${I.pdf}</span><div><b>PDF report</b><small>Clean summary to share</small></div></button></div>`);
@@ -1720,6 +1722,19 @@ function openAsk(listen) {
   if ($('#askMic')) $('#askMic').onclick = listenNow;
   if (listen && SRc) { const hi = 'Hi! Ask me anything.'; if (voiceOn && tts) tts.speak(hi, {rate:1.04}).then(listenNow, listenNow); else listenNow(); return; }
   setTimeout(() => $('#askIn') && $('#askIn').focus(), 200);
+}
+function askDeleteMe() {
+  openSheet(`<div style="text-align:center;padding:8px 0 4px"><div class="fbhero" style="background:linear-gradient(135deg,#ffd9d2,#ffbdb0)"><span>🗑️</span></div><h2 style="margin:14px 0 6px">Delete your account?</h2>
+    <p class="sub" style="margin:0 auto 14px;max-width:38ch">This permanently removes your sign-in, profile, resume, answers, matches, ARS practice and exam history, and your feedback — in both Kairo and ARS. It can't be undone.</p>
+    <label class="fbcontact" style="justify-content:center"><input type="checkbox" id="dmOk"><span>I understand this can't be undone</span></label>
+    <div class="row" style="justify-content:center;margin-top:16px;gap:10px"><button class="btn o" id="dmNo">Keep my account</button><button class="btn p" id="dmYes" disabled style="background:#d04a35">Delete for good</button></div></div>`);
+  $('#dmOk').onchange = e => { $('#dmYes').disabled = !e.target.checked; };
+  $('#dmNo').onclick = closeSheet;
+  $('#dmYes').onclick = async () => {
+    const b = $('#dmYes'); b.disabled = true; b.innerHTML = '<span class="spk"></span>Deleting…';
+    try { await apiCall('auth?a=deleteme', {}); try { localStorage.removeItem('arsTok'); sessionStorage.clear(); } catch {} location.href = '/'; }
+    catch { b.disabled = false; b.textContent = 'Delete for good'; toast("Couldn't delete just now — try again."); }
+  };
 }
 function askStartOver(home) {
   if (!profile.resumeText && !turns.length) { scrollTo({top:0, behavior:'smooth'}); return; }
